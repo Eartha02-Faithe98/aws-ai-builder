@@ -142,7 +142,7 @@ export const zhHant = {
   'demo.q1.o3': '工作、身分的轉換',
   'demo.q1.o4': '還不確定，想先了解看看',
   'demo.q2': '你習慣用哪種語言聊？',
-  'demo.q2.o1': '國語',
+  'demo.q2.o1': '中文',
   'demo.q2.o2': '粵語',
   'demo.q2.o3': '中英夾雜',
   'demo.q2.o4': 'English',
@@ -164,6 +164,7 @@ export const zhHant = {
   /* AI 對話（B 方案）：介面補充文案，上線前需由團隊審閱 */
   'chat.open': '想多說一點？跟 AI 聊聊',
   'chat.title': '跟 AI 聊聊',
+  'chat.back': '上一頁',
   'chat.disclaimer':
     'AI 對話示範：你輸入的文字會傳到我們的伺服器，交給 AI 服務（Google Gemini）產生回覆，我們不會儲存對話內容。AI 不是諮商師，不提供診斷。請不要輸入姓名、電話等可以辨識你身分的資料。',
   'chat.mockNotice': '目前沒有連線 AI 服務，以下是示範回覆。',

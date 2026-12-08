@@ -5,19 +5,23 @@ import {
   useEffect,
   useRef,
   useState,
+  type Dispatch,
   type ReactNode,
+  type SetStateAction,
 } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { flags } from '../config/flags'
 import { t, type CopyKey } from '../content/i18n'
 import { hasUnsureAnswer } from '../lib/answerMapping'
+import { resumeOrStart, type ChatState } from '../lib/chatSession'
 import { ChatPanel } from './ChatPanel'
 import { EASE } from './motion'
 
 /**
  * 「花 2 分鐘，找到懂你的人」Demo Flow
  *
- * - 問卷只在記憶體（React state）中保存選項，關閉即清除；不寫入 localStorage／cookie。
+ * - 問卷進度與 AI 對話存在 DemoFlowProvider 的記憶體（React state）：關閉對話框再打開會接著進行，
+ *   按「重新開始」或重新整理網頁才清除；不寫入 localStorage／cookie。
  * - 問卷本身不呼叫網路 API，不收集姓名、聯絡方式、病史或保單資料。
  * - AI 對話（flags.show_ai_chat，B 方案）：問卷選了「不確定」或在結果頁點「跟 AI 聊聊」
  *   才會進入；只有這一步會把對話送到後端（見 ChatPanel、lib/chatApi.ts）。
@@ -36,8 +40,32 @@ const QUESTIONS: Question[] = [
 const DemoContext = createContext<{ open: () => void }>({ open: () => {} })
 export const useDemoFlow = () => useContext(DemoContext)
 
+type Phase = 'ask' | 'matching' | 'done' | 'chat'
+
+/** 存在 Provider，關閉對話框不會消失。 */
+interface Session {
+  step: number
+  setStep: Dispatch<SetStateAction<number>>
+  answers: (CopyKey | null)[]
+  setAnswers: Dispatch<SetStateAction<(CopyKey | null)[]>>
+  phase: Phase
+  setPhase: Dispatch<SetStateAction<Phase>>
+  chat: ChatState | null
+  setChat: Dispatch<SetStateAction<ChatState | null>>
+  chatFrom: 'ask' | 'done'
+  setChatFrom: Dispatch<SetStateAction<'ask' | 'done'>>
+}
+
 export function DemoFlowProvider({ children }: { children: ReactNode }) {
   const [isOpen, setOpen] = useState(false)
+  const [step, setStep] = useState(0)
+  const [answers, setAnswers] = useState<(CopyKey | null)[]>(QUESTIONS.map(() => null))
+  const [phase, setPhase] = useState<Phase>('ask')
+  const [chat, setChat] = useState<ChatState | null>(null)
+  const [chatFrom, setChatFrom] = useState<'ask' | 'done'>('ask')
+  const session: Session = {
+    step, setStep, answers, setAnswers, phase, setPhase, chat, setChat, chatFrom, setChatFrom,
+  }
   const returnFocus = useRef<HTMLElement | null>(null)
   const open = useCallback(() => {
     returnFocus.current = document.activeElement as HTMLElement | null
@@ -51,18 +79,14 @@ export function DemoFlowProvider({ children }: { children: ReactNode }) {
   return (
     <DemoContext.Provider value={{ open }}>
       {children}
-      <AnimatePresence>{isOpen && <DemoDialog onClose={close} />}</AnimatePresence>
+      <AnimatePresence>{isOpen && <DemoDialog onClose={close} session={session} />}</AnimatePresence>
     </DemoContext.Provider>
   )
 }
 
-type Phase = 'ask' | 'matching' | 'done' | 'chat'
-
-function DemoDialog({ onClose }: { onClose: () => void }) {
+function DemoDialog({ onClose, session }: { onClose: () => void; session: Session }) {
   const reduce = useReducedMotion()
-  const [step, setStep] = useState(0)
-  const [answers, setAnswers] = useState<(CopyKey | null)[]>(QUESTIONS.map(() => null))
-  const [phase, setPhase] = useState<Phase>('ask')
+  const { step, setStep, answers, setAnswers, phase, setPhase, chat, setChat, chatFrom, setChatFrom } = session
   const dialogRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
 
@@ -103,7 +127,7 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
     if (phase !== 'matching') return
     const id = window.setTimeout(() => setPhase('done'), reduce ? 200 : 1600)
     return () => window.clearTimeout(id)
-  }, [phase, reduce])
+  }, [phase, reduce, setPhase])
 
   const current = QUESTIONS[step]
   const chosen = answers[step]
@@ -112,13 +136,23 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
   const choose = (key: CopyKey) =>
     setAnswers((prev) => prev.map((v, i) => (i === step ? key : v)))
 
+  const enterChat = (from: 'ask' | 'done') => {
+    setChatFrom(from)
+    setChat((c) => resumeOrStart(c, answers))
+    setPhase('chat')
+  }
+
   const finishQuestions = () =>
-    setPhase(flags.show_ai_chat && hasUnsureAnswer(answers) ? 'chat' : 'matching')
+    flags.show_ai_chat && hasUnsureAnswer(answers) ? enterChat('ask') : setPhase('matching')
+
+  // 從對話回上一頁：回到進來的地方（問卷最後一題，或示範結束畫面）；對話進度保留
+  const leaveChat = () => setPhase(chatFrom === 'done' ? 'done' : 'ask')
 
   const restart = () => {
     setAnswers(QUESTIONS.map(() => null))
     setStep(0)
     setPhase('ask')
+    setChat(null)
   }
 
   return (
@@ -221,7 +255,7 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
               {answers.map((a, i) => a && <li key={i}>{t(a)}</li>)}
             </ul>
             {flags.show_ai_chat && (
-              <button className="btn btn-primary chat-open" onClick={() => setPhase('chat')}>
+              <button className="btn btn-primary chat-open" onClick={() => enterChat('done')}>
                 {t('chat.open')}
               </button>
             )}
@@ -236,7 +270,9 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
           </div>
         )}
 
-        {phase === 'chat' && <ChatPanel answers={answers} headingRef={headingRef} onRestart={restart} />}
+        {phase === 'chat' && chat && (
+          <ChatPanel chat={chat} setChat={setChat} headingRef={headingRef} onBack={leaveChat} onRestart={restart} />
+        )}
       </motion.div>
     </motion.div>
   )

@@ -1580,6 +1580,11 @@ button {
   align-items: center;
   gap: 12px;
 }
+.chat-form-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .chat-count {
   font-size: 0.78rem;
   color: var(--muted);

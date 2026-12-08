@@ -128,11 +128,11 @@ HTTP 狀態碼：上述四種都回 **200**。只有 request 格式錯誤回 **4
 ## 6. chatbot 套件的 Python 介面（給 A）
 
 ```python
-from chatbot import chat_turn, generate_reasons, CRISIS_RESOURCES
+from chatbot import chat_turn, generate_reasons, reply_in_english, CRISIS_RESOURCES
 from chatbot.schema import ChatRequest, ChatResponse, Extracted, Match
 
 resp: ChatResponse = chat_turn(req: ChatRequest)
-reasons: list[str] = generate_reasons(extracted: Extracted, therapists: list[dict], user_message: str | None = None)  # 長度 = len(therapists)，順序對應
+reasons: list[str] = generate_reasons(extracted: Extracted, therapists: list[dict], english: bool | None = None)  # 長度 = len(therapists)，順序對應
 ```
 
 - `chat_turn` **不會丟例外**；內部錯誤會回 `status="error"`。
@@ -149,7 +149,7 @@ def chat(req: ChatRequest):
     resp = chat_turn(req)
     if resp.status == "matched":
         top3 = match(resp.extracted, THERAPISTS)          # A 實作，回傳 list[dict]，每筆含 score、match_reasons
-        reasons = generate_reasons(resp.extracted, top3, req.message)  # 第 3 個參數選填：決定理由用中文或英文
+        reasons = generate_reasons(resp.extracted, top3, english=reply_in_english(req))  # 理由語言跟整段對話一致
         resp.matches = [Match(**t, why_she_gets_you=r) for t, r in zip(top3, reasons)]
     return resp
 ```
@@ -173,3 +173,4 @@ def chat(req: ChatRequest):
 | :--- | :--- | :--- |
 | v1.0 | 2026-12-07 | 初版 |
 | v1.1 | 2026-12-07 | 語言簡化為 `中文`／`英文`／`都可以`；`error` 時 turn 不推進 |
+| v1.1 | 2026-12-08 | （不影響格式）回覆語言改為整段對話固定：依使用者第一則訊息決定，`reply_in_english(req)` 可取得 |

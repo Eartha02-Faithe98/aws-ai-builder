@@ -52,8 +52,14 @@ def is_english(text: str) -> bool:
     return bool(letters) and sum(c.isascii() for c in letters) / len(letters) > 0.6
 
 
-def crisis_reply(text: str) -> str:
-    return CRISIS_REPLY_EN if is_english(text) else CRISIS_REPLY
+def conversation_is_english(history, message: str) -> bool:
+    """整段對話固定用同一種語言：看使用者「第一則」訊息（history 裡沒有就看這一則）。"""
+    first = next((m.content for m in history if m.role == "user"), message)
+    return is_english(first)
+
+
+def crisis_reply(english: bool) -> str:
+    return CRISIS_REPLY_EN if english else CRISIS_REPLY
 
 
 def is_crisis(text: str) -> bool:

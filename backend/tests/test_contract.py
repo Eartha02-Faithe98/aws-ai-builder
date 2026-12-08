@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from chatbot import chat_turn, generate_reasons  # noqa: E402
-from chatbot.schema import ChatRequest, ChatResponse, Extracted  # noqa: E402
+from chatbot.schema import ChatRequest, ChatResponse, Extracted, Message  # noqa: E402
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "docs" / "examples"
 
@@ -70,3 +70,23 @@ def test_english_user_gets_english_templates():
     assert r.status == "crisis_alert" and r.reply.startswith("Thank you")
     r = chat_turn(ChatRequest(message="work stress, English, budget 2000"))
     assert r.status == "matched" and r.reply.startswith("Thank you")
+
+
+def test_reply_language_follows_first_user_message():
+    """整段對話固定語言：第一則用中文，之後改打英文也回中文（反之亦然）。"""
+    zh_first = [Message(role="assistant", content="想聽聽你的困擾？"),
+                Message(role="user", content="我跟爸媽常吵架")]
+    r = chat_turn(ChatRequest(message="English is fine, budget 2000", history=zh_first,
+                              extracted=Extracted(pain_points=["跨代衝突"]), turn=1))
+    assert r.status == "matched" and r.reply.startswith("謝謝")
+
+    en_first = [Message(role="user", content="I fight with my parents a lot")]
+    r = chat_turn(ChatRequest(message="我想用中文，預算 2000", history=en_first,
+                              extracted=Extracted(pain_points=["跨代衝突"]), turn=1))
+    assert r.status == "matched" and r.reply.startswith("Thank you")
+
+
+def test_prompt_states_conversation_language():
+    from chatbot.prompts import step_state_note
+    req = ChatRequest(message="ok english please", history=[Message(role="user", content="工作壓力好大")])
+    assert "繁體中文（整段對話都用中文）" in step_state_note(req)

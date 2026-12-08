@@ -17,7 +17,7 @@ const ANSWER_MAP: Partial<Record<CopyKey, Partial<Extracted>>> = {
   'demo.q1.o3': { pain_points: ['職場壓力'] },
   // 'demo.q1.o4' 還不確定 → 由 AI 追問
 
-  'demo.q2.o1': { language: '中文' }, // 國語
+  'demo.q2.o1': { language: '中文' },
   'demo.q2.o2': { language: '中文' }, // 粵語（v1.1 只有中文／英文／都可以）
   'demo.q2.o3': { language: '都可以' }, // 中英夾雜
   'demo.q2.o4': { language: '英文' },

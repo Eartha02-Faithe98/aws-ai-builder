@@ -35,13 +35,19 @@ def _merge(old: Extracted, new: Extracted) -> Extracted:
     )
 
 
+def reply_in_english(req: ChatRequest) -> bool:
+    """這段對話要用英文回覆嗎？（依使用者第一則訊息，整段固定）"""
+    return guardrail.conversation_is_english(req.history, req.message)
+
+
 def chat_turn(req: ChatRequest) -> ChatResponse:
     turn = req.turn + 1
+    english = reply_in_english(req)
     try:
         # 第一層護欄：不呼叫 LLM
         if guardrail.is_crisis(req.message):
             return ChatResponse(
-                status="crisis_alert", reply=guardrail.crisis_reply(req.message), turn=turn,
+                status="crisis_alert", reply=guardrail.crisis_reply(english), turn=turn,
                 extracted=req.extracted, missing_fields=req.extracted.missing_fields(),
                 crisis=guardrail.build_crisis(),
             )
@@ -59,15 +65,15 @@ def chat_turn(req: ChatRequest) -> ChatResponse:
         # 第二層護欄：LLM 判斷高風險
         if risk == "high":
             return ChatResponse(
-                status="crisis_alert", reply=guardrail.crisis_reply(req.message), turn=turn,
+                status="crisis_alert", reply=guardrail.crisis_reply(english), turn=turn,
                 extracted=extracted, missing_fields=missing, crisis=guardrail.build_crisis(),
             )
 
         # 使用者明說不知道／不想給預算 → 預算不再是必填，直接媒合
         ready = not missing or (declined and missing == ["budget_cad"])
         if ready or turn >= MAX_TURNS:
-            # 收尾句用固定模板（LLM 在這裡偶爾會多問一句），依使用者語言切換
-            done = MATCHED_REPLY_EN if guardrail.is_english(req.message) else MATCHED_REPLY
+            # 收尾句用固定模板（LLM 在這裡偶爾會多問一句），語言跟整段對話一致
+            done = MATCHED_REPLY_EN if english else MATCHED_REPLY
             return ChatResponse(status="matched", reply=done, turn=turn,
                                 extracted=extracted, missing_fields=missing)
 
@@ -76,20 +82,22 @@ def chat_turn(req: ChatRequest) -> ChatResponse:
 
     except Exception:  # 契約：chat_turn 不丟例外
         log.exception("chat_turn failed")
-        err = ERROR_REPLY_EN if guardrail.is_english(req.message) else ERROR_REPLY
+        err = ERROR_REPLY_EN if english else ERROR_REPLY
         return ChatResponse(status="error", reply=err, turn=req.turn,
                             extracted=req.extracted, missing_fields=req.extracted.missing_fields())
 
 
 def generate_reasons(extracted: Extracted, therapists: list[dict],
-                     user_message: str | None = None) -> list[str]:
+                     user_message: str | None = None, *, english: bool | None = None) -> list[str]:
     """回傳與 therapists 等長、順序對應的推薦理由；失敗時退回模板，不丟例外。
 
-    user_message（選填）：使用者最後一句話，用來決定理由用英文或中文寫。
+    語言：建議傳 english=reply_in_english(req)，跟整段對話一致。
+    沒傳時看 user_message（舊寫法），再沒有就看 extracted.language。
     """
     from .mock import mock_reasons
-    english = (guardrail.is_english(user_message) if user_message
-               else extracted.language == "英文")
+    if english is None:
+        english = (guardrail.is_english(user_message) if user_message
+                   else extracted.language == "英文")
     if is_mock():
         return mock_reasons(extracted, therapists, english, tag="（mock 推薦理由）")
     try:

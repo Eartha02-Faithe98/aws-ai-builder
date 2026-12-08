@@ -1,66 +1,52 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type Ref } from 'react'
-import { t, type CopyKey } from '../content/i18n'
-import { answersToExtracted } from '../lib/answerMapping'
-import {
-  ChatNetworkError,
-  MAX_MESSAGE_LENGTH,
-  isMockMode,
-  missingFields,
-  sendChat,
-  warmUp,
-  type ChatResponse,
-  type CrisisResource,
-  type Extracted,
-  type Match,
-  type Message,
-  type Status,
-} from '../lib/chatApi'
+import { useEffect, useRef, useState, type Dispatch, type FormEvent, type KeyboardEvent, type Ref, type SetStateAction } from 'react'
+import { t } from '../content/i18n'
+import { ChatNetworkError, MAX_MESSAGE_LENGTH, isMockMode, sendChat, warmUp, type ChatResponse } from '../lib/chatApi'
+import type { ChatState } from '../lib/chatSession'
 
 /**
  * AI 對話（B 方案）：接在 3 題問卷之後，問卷答案先帶入，AI 只追問缺的資料。
  *
- * - 對話狀態只在記憶體中，關閉對話框即清除；不寫 localStorage／cookie。
+ * - 對話狀態由外層（DemoFlowProvider）保存：關閉對話框再打開會接著聊；
+ *   只在記憶體中，不寫 localStorage／cookie。
  * - 後端是無狀態的：每輪由前端帶回 history、extracted、turn（docs/api_contract.md）。
  */
 interface Props {
-  answers: (CopyKey | null)[]
+  chat: ChatState
+  setChat: Dispatch<SetStateAction<ChatState | null>>
   headingRef: Ref<HTMLHeadingElement>
+  onBack: () => void
   onRestart: () => void
-}
-
-interface Bubble {
-  id: number
-  role: 'user' | 'assistant'
-  content: string
-  isError?: boolean
 }
 
 const SLOW_MS = 10_000
 const fmtCad = (n: number) => `$${Math.round(n)} CAD`
 
-function openerText(extracted: Extracted): string {
-  const [first] = missingFields(extracted)
-  return `${t('chat.opener')}${t(first ? (`chat.ask.${first}` as const) : 'chat.ask.more')}`
+function applyResponse(c: ChatState, text: string, res: ChatResponse): ChatState {
+  const bubbles = [...c.bubbles, { role: 'assistant' as const, content: res.reply, isError: res.status === 'error' }]
+  if (res.status === 'error') {
+    // 契約：error 不推進 turn；這一輪不寫進 history，按「重試」會重送同一句
+    return { ...c, bubbles, status: 'error', failed: text, pending: false }
+  }
+  return {
+    ...c,
+    bubbles,
+    status: res.status,
+    failed: null,
+    pending: false,
+    history: [...c.history, { role: 'user', content: text }, { role: 'assistant', content: res.reply }],
+    extracted: res.extracted,
+    turn: res.turn,
+    crisis: res.crisis?.resources ?? null,
+    matches: res.matches,
+  }
 }
 
-export function ChatPanel({ answers, headingRef, onRestart }: Props) {
-  const [extracted, setExtracted] = useState<Extracted>(() => answersToExtracted(answers))
-  const [opener] = useState(() => openerText(extracted))
-  const [history, setHistory] = useState<Message[]>(() => [{ role: 'assistant', content: opener }])
-  const [bubbles, setBubbles] = useState<Bubble[]>(() => [{ id: 0, role: 'assistant', content: opener }])
-  const [turn, setTurn] = useState(0)
-  const [status, setStatus] = useState<Status>('collecting')
-  const [crisis, setCrisis] = useState<CrisisResource[] | null>(null)
-  const [matches, setMatches] = useState<Match[] | null>(null)
-  const [input, setInput] = useState('')
-  const [pending, setPending] = useState(false)
+export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart }: Props) {
   const [slow, setSlow] = useState(false)
-  const [failed, setFailed] = useState<string | null>(null)
-
-  const nextId = useRef(1)
   const logRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const refocus = useRef(false)
+  const { pending, status, bubbles, draft } = chat
 
   useEffect(() => warmUp(), [])
 
@@ -75,52 +61,51 @@ export function ChatPanel({ answers, headingRef, onRestart }: Props) {
     }
   }, [pending])
 
-  const push = (b: Omit<Bubble, 'id'>) => setBubbles((prev) => [...prev, { ...b, id: nextId.current++ }])
-
-  const apply = (text: string, res: ChatResponse) => {
-    push({ role: 'assistant', content: res.reply, isError: res.status === 'error' })
-    setStatus(res.status)
-    if (res.status === 'error') {
-      // 契約：error 不推進 turn；這一輪不寫進 history，按「重試」會重送同一句
-      setFailed(text)
-      return
-    }
-    setFailed(null)
-    setHistory((h) => [...h, { role: 'user', content: text }, { role: 'assistant', content: res.reply }])
-    setExtracted(res.extracted)
-    setTurn(res.turn)
-    setCrisis(res.crisis?.resources ?? null)
-    setMatches(res.matches)
-  }
+  /** 只更新同一段對話；按過「重新開始」後，舊的回應會被忽略。 */
+  const update = (id: number, fn: (c: ChatState) => ChatState) =>
+    setChat((c) => (c && c.id === id ? fn(c) : c))
 
   const send = async (text: string, isRetry = false) => {
     if (pending) return
-    if (!isRetry) push({ role: 'user', content: text })
-    setPending(true)
+    const snapshot = chat
+    update(snapshot.id, (c) => ({
+      ...c,
+      pending: true,
+      draft: isRetry ? c.draft : '',
+      bubbles: isRetry ? c.bubbles : [...c.bubbles, { role: 'user', content: text }],
+    }))
     setSlow(false)
     const slowTimer = window.setTimeout(() => setSlow(true), SLOW_MS)
     try {
-      apply(text, await sendChat({ message: text, history, extracted, turn }))
+      const res = await sendChat({
+        message: text,
+        history: snapshot.history,
+        extracted: snapshot.extracted,
+        turn: snapshot.turn,
+      })
+      update(snapshot.id, (c) => applyResponse(c, text, res))
     } catch (err) {
       if (!(err instanceof ChatNetworkError)) throw err
-      push({ role: 'assistant', content: t('chat.netError'), isError: true })
-      setStatus('error')
-      setFailed(text)
+      update(snapshot.id, (c) => ({
+        ...c,
+        status: 'error',
+        failed: text,
+        pending: false,
+        bubbles: [...c.bubbles, { role: 'assistant', content: t('chat.netError'), isError: true }],
+      }))
     } finally {
       window.clearTimeout(slowTimer)
       refocus.current = true
-      setPending(false)
       setSlow(false)
     }
   }
 
   const finished = status === 'matched' || status === 'crisis_alert'
-  const text = input.trim()
+  const text = draft.trim()
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault()
     if (!text || pending || finished) return
-    setInput('')
     void send(text)
   }
 
@@ -128,6 +113,12 @@ export function ChatPanel({ answers, headingRef, onRestart }: Props) {
     // 中文輸入法選字時的 Enter 不送出
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) submit(e)
   }
+
+  const backButton = (
+    <button type="button" className="btn btn-ghost btn-sm" onClick={onBack}>
+      {t('chat.back')}
+    </button>
+  )
 
   return (
     <div className="demo-body chat">
@@ -137,8 +128,8 @@ export function ChatPanel({ answers, headingRef, onRestart }: Props) {
       {isMockMode && <p className="chat-mode">{t('chat.mockNotice')}</p>}
 
       <div className="chat-log" ref={logRef} role="log" aria-live="polite" aria-relevant="additions">
-        {bubbles.map((b) => (
-          <p key={b.id} className={`chat-bubble is-${b.role}${b.isError ? ' is-error' : ''}`}>
+        {bubbles.map((b, i) => (
+          <p key={i} className={`chat-bubble is-${b.role}${b.isError ? ' is-error' : ''}`}>
             {b.content}
           </p>
         ))}
@@ -154,11 +145,11 @@ export function ChatPanel({ answers, headingRef, onRestart }: Props) {
         )}
       </div>
 
-      {status === 'crisis_alert' && crisis && (
+      {status === 'crisis_alert' && chat.crisis && (
         <div className="chat-card chat-crisis" role="alert">
           <p className="chat-card-title">{t('chat.crisisTitle')}</p>
           <ul>
-            {crisis.map((r) => (
+            {chat.crisis.map((r) => (
               <li key={r.name}>
                 <strong>{r.name}</strong>：{r.contact}（{r.hours}）{r.note && `・${r.note}`}
               </li>
@@ -168,9 +159,9 @@ export function ChatPanel({ answers, headingRef, onRestart }: Props) {
       )}
 
       {status === 'matched' &&
-        (matches?.length ? (
+        (chat.matches?.length ? (
           <ul className="chat-matches">
-            {matches.map((m) => (
+            {chat.matches.map((m) => (
               <li key={m.id} className="chat-card">
                 <p className="chat-card-title">
                   {m.name}
@@ -190,7 +181,7 @@ export function ChatPanel({ answers, headingRef, onRestart }: Props) {
 
       {finished ? (
         <div className="demo-actions">
-          <span />
+          {backButton}
           <button className="btn btn-primary" onClick={onRestart}>
             {t('chat.restart')}
           </button>
@@ -200,8 +191,11 @@ export function ChatPanel({ answers, headingRef, onRestart }: Props) {
           <textarea
             ref={inputRef}
             className="chat-input"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
+            value={draft}
+            onChange={(e) => {
+              const value = e.target.value
+              update(chat.id, (c) => ({ ...c, draft: value }))
+            }}
             onKeyDown={onKeyDown}
             maxLength={MAX_MESSAGE_LENGTH}
             rows={2}
@@ -210,18 +204,21 @@ export function ChatPanel({ answers, headingRef, onRestart }: Props) {
             disabled={pending}
           />
           <div className="chat-form-actions">
-            {status === 'error' && failed && !pending ? (
-              <button type="button" className="btn btn-ghost btn-sm" onClick={() => void send(failed, true)}>
-                {t('chat.retry')}
+            {backButton}
+            <div className="chat-form-right">
+              {status === 'error' && chat.failed && !pending ? (
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => void send(chat.failed!, true)}>
+                  {t('chat.retry')}
+                </button>
+              ) : (
+                <span className="chat-count">
+                  {draft.length} / {MAX_MESSAGE_LENGTH}
+                </span>
+              )}
+              <button type="submit" className="btn btn-primary btn-sm" disabled={!text || pending}>
+                {t('chat.send')}
               </button>
-            ) : (
-              <span className="chat-count">
-                {input.length} / {MAX_MESSAGE_LENGTH}
-              </span>
-            )}
-            <button type="submit" className="btn btn-primary btn-sm" disabled={!text || pending}>
-              {t('chat.send')}
-            </button>
+            </div>
           </div>
         </form>
       )}
