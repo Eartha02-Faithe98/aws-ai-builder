@@ -8,6 +8,7 @@
 | `backend/` | chatbot API（FastAPI）：對話引導、需求萃取、危機護欄 |
 | `docs/api_contract.md` | 前後端串接的 API 契約；`docs/examples/` 是每種狀態的範例 JSON |
 | `netlify.toml` | 只建置 `landing/` |
+| `docs/部署.md` | 上線步驟：Render（後端）+ Netlify（前端）、環境變數、檢查清單 |
 
 ## 本機同時跑前後端
 
