@@ -8,15 +8,19 @@ import {
   type ReactNode,
 } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { flags } from '../config/flags'
 import { t, type CopyKey } from '../content/i18n'
+import { hasUnsureAnswer } from '../lib/answerMapping'
+import { ChatPanel } from './ChatPanel'
 import { EASE } from './motion'
 
 /**
  * 「花 2 分鐘，找到懂你的人」Demo Flow
  *
- * - 沒有正式後端：只在記憶體（React state）中保存選項，關閉即清除。
- * - 不使用任何文字輸入欄位，不收集姓名、聯絡方式、病史或保單資料。
- * - 不呼叫任何網路 API、不寫入 localStorage／cookie。
+ * - 問卷只在記憶體（React state）中保存選項，關閉即清除；不寫入 localStorage／cookie。
+ * - 問卷本身不呼叫網路 API，不收集姓名、聯絡方式、病史或保單資料。
+ * - AI 對話（flags.show_ai_chat，B 方案）：問卷選了「不確定」或在結果頁點「跟 AI 聊聊」
+ *   才會進入；只有這一步會把對話送到後端（見 ChatPanel、lib/chatApi.ts）。
  */
 interface Question {
   q: CopyKey
@@ -52,7 +56,7 @@ export function DemoFlowProvider({ children }: { children: ReactNode }) {
   )
 }
 
-type Phase = 'ask' | 'matching' | 'done'
+type Phase = 'ask' | 'matching' | 'done' | 'chat'
 
 function DemoDialog({ onClose }: { onClose: () => void }) {
   const reduce = useReducedMotion()
@@ -70,7 +74,7 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
       if (e.key === 'Escape') onClose()
       if (e.key === 'Tab' && dialogRef.current) {
         const nodes = dialogRef.current.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          'button:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         )
         if (!nodes.length) return
         const first = nodes[0]
@@ -108,6 +112,9 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
   const choose = (key: CopyKey) =>
     setAnswers((prev) => prev.map((v, i) => (i === step ? key : v)))
 
+  const finishQuestions = () =>
+    setPhase(flags.show_ai_chat && hasUnsureAnswer(answers) ? 'chat' : 'matching')
+
   const restart = () => {
     setAnswers(QUESTIONS.map(() => null))
     setStep(0)
@@ -143,7 +150,7 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
           </button>
         </header>
 
-        <p className="demo-disclaimer">{t('demo.disclaimer')}</p>
+        <p className="demo-disclaimer">{t(phase === 'chat' ? 'chat.disclaimer' : 'demo.disclaimer')}</p>
 
         {phase === 'ask' && (
           <div className="demo-body" key={step}>
@@ -183,7 +190,7 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
               <button
                 className="btn btn-primary"
                 disabled={!chosen}
-                onClick={() => (isLast ? setPhase('matching') : setStep((s) => s + 1))}
+                onClick={() => (isLast ? finishQuestions() : setStep((s) => s + 1))}
               >
                 {isLast ? t('demo.submit') : t('demo.next')}
               </button>
@@ -213,6 +220,11 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
             <ul className="demo-summary">
               {answers.map((a, i) => a && <li key={i}>{t(a)}</li>)}
             </ul>
+            {flags.show_ai_chat && (
+              <button className="btn btn-primary chat-open" onClick={() => setPhase('chat')}>
+                {t('chat.open')}
+              </button>
+            )}
             <div className="demo-actions">
               <button className="btn btn-ghost" onClick={restart}>
                 {t('demo.restart')}
@@ -223,6 +235,8 @@ function DemoDialog({ onClose }: { onClose: () => void }) {
             </div>
           </div>
         )}
+
+        {phase === 'chat' && <ChatPanel answers={answers} headingRef={headingRef} onRestart={restart} />}
       </motion.div>
     </motion.div>
   )

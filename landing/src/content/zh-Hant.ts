@@ -161,6 +161,40 @@ export const zhHant = {
   'demo.restart': '重新試一次',
   'demo.close': '回到網站',
 
+  /* AI 對話（B 方案）：介面補充文案，上線前需由團隊審閱 */
+  'chat.open': '想多說一點？跟 AI 聊聊',
+  'chat.title': '跟 AI 聊聊',
+  'chat.disclaimer':
+    'AI 對話示範：你輸入的文字會傳到我們的伺服器，交給 AI 服務（Google Gemini）產生回覆，我們不會儲存對話內容。AI 不是諮商師，不提供診斷。請不要輸入姓名、電話等可以辨識你身分的資料。',
+  'chat.mockNotice': '目前沒有連線 AI 服務，以下是示範回覆。',
+  'chat.opener': '謝謝你剛才的回答，我已經記下來了。',
+  'chat.ask.pain_points': '想先聽聽你最近最困擾的是什麼？例如家人之間的溝通、搬來後的適應、工作壓力，用你自己的話說就好。',
+  'chat.ask.language': '你比較希望用哪種語言跟諮商師聊呢？',
+  'chat.ask.budget_cad':
+    '想了解一下，你有延伸醫療保險（Extended Health）嗎？一年大概可以用多少（CAD）？自費的話大概預算多少也可以；不確定的話直接說「不確定」就好。',
+  'chat.ask.more': '還有什麼想讓我知道、可以幫助配對的嗎？',
+  'chat.placeholder': '輸入你想說的…（Enter 送出，Shift + Enter 換行）',
+  'chat.inputLabel': '輸入訊息',
+  'chat.send': '送出',
+  'chat.thinking': '正在想怎麼回覆你…',
+  'chat.slow': '回覆比較慢，請再稍等一下…',
+  'chat.netError':
+    '連線好像出了點問題，請按「重試」。如果你現在需要立即幫助，請撥打或傳訊 988；有立即危險請撥 911。',
+  'chat.retry': '重試',
+  'chat.crisisTitle': '你現在的安全最重要，請聯絡：',
+  'chat.res988.name': '9-8-8 自殺危機熱線',
+  'chat.res988.contact': '撥打或傳訊 988',
+  'chat.res988.note': '加拿大全國，提供英法語',
+  'chat.res911.name': '緊急求助',
+  'chat.res911.note': '有立即危險時',
+  'chat.matchedPending': '配對結果準備中：媒合功能還在開發，完成後會在這裡顯示推薦的諮商師。',
+  'chat.perSession': '每次',
+  'chat.freeIntake': '免費初談',
+  'chat.restart': '重新開始',
+  'chat.mock.matched': '謝謝你願意分享這些。（示範）正式版會在這裡依你的回答推薦諮商師。',
+  'chat.mock.crisis':
+    '謝謝你願意說出來，聽起來你現在承受很多。你的安全最重要，請現在就聯絡下面的求助資源，他們 24 小時都有人可以陪你。',
+
   'footer.tagline': '在這裡，話說一半，就被懂。',
   'footer.emergency':
     '如果你或身邊的人有立即的危險，請撥打 911。需要情緒支持，可撥打或傳訊 9-8-8（加拿大自殺危機求助專線）。',

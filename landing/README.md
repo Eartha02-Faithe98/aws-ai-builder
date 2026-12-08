@@ -56,10 +56,11 @@ src/
 | `show_testimonials` | `false` | S6 見證。取得真實、經同意的心得前保持關閉；開啟但無資料時只顯示「範本」卡 |
 | `show_about_story` | `true` | S7 關於新頁（僅品牌命名由來，創辦人故事待補） |
 | `show_review_notes` | `true` | 顯示「待查證／待確認／待補／上線前移除」標記；正式上線前改為 `false` |
+| `show_ai_chat` | `true` | 問卷後的 AI 對話（見下方 CTA Demo Flow）；`false` = 回到純問卷示範 |
 
 覆蓋方式：
 
-- 建置時：`VITE_SHOW_TESTIMONIALS=true npm run build`（`VITE_SHOW_EVENTS`、`VITE_SHOW_ABOUT_STORY`、`VITE_SHOW_REVIEW_NOTES`）
+- 建置時：`VITE_SHOW_TESTIMONIALS=true npm run build`（`VITE_SHOW_EVENTS`、`VITE_SHOW_ABOUT_STORY`、`VITE_SHOW_REVIEW_NOTES`、`VITE_SHOW_AI_CHAT`）
 - 網址參數（QA／Demo）：`?flags=show_testimonials,show_events=0,show_review_notes=0`
 
 ## 上線前待辦（頁面上以橘色虛線標記）
@@ -76,9 +77,32 @@ src/
 
 「花 2 分鐘，找到懂你的人」開啟標示為 **DEMO** 的三步示範問卷：
 
-- 只有選項按鈕，沒有任何文字輸入欄位；不收集姓名、聯絡方式、病史或保單資料。
-- 選擇只存在 React state，關閉即清除；不呼叫 API、不寫入 localStorage／cookie。
-- 接上正式後端前，請先完成隱私與敏感資料處理評估。
+- 問卷只有選項按鈕；不收集姓名、聯絡方式、病史或保單資料。
+- 選擇只存在 React state，關閉即清除；問卷本身不呼叫 API、不寫入 localStorage／cookie。
+
+### AI 對話（`show_ai_chat`）
+
+問卷之後接 AI 對話，問卷答案先帶入，AI 只追問缺的資料：
+
+- 問卷選了「還不確定」或「不太確定」→ 送出後直接進入 AI 對話。
+- 都有明確答案 → 原本的示範結束畫面，多一個「想多說一點？跟 AI 聊聊」按鈕。
+- 對話會送到後端（`backend/`，API 見 `docs/api_contract.md`），畫面上另有一段隱私說明（`chat.disclaimer`）。
+- 狀態：`collecting` 繼續問；`matched` 顯示推薦（媒合完成前顯示「配對結果準備中」）；`crisis_alert` 顯示 988／911 並停止輸入；`error` 顯示重試。
+
+| 檔案 | 內容 |
+| --- | --- |
+| `src/components/ChatPanel.tsx` | 對話介面 |
+| `src/lib/chatApi.ts` | API 型別與呼叫；沒有後端時的示範回應 |
+| `src/lib/answerMapping.ts` | 問卷選項 → chatbot 欄位的對照表（分類改版只改這裡） |
+
+連線方式：
+
+| 情境 | 行為 |
+| --- | --- |
+| `npm run dev` | 呼叫 `/api/chat`，由 `vite.config.ts` 轉給本機後端 `http://localhost:8000`（`BACKEND_URL` 可改） |
+| `npm run build` 有設 `VITE_API_URL` | 呼叫該網址（例如 Render 上的後端） |
+| `npm run build` 沒設 `VITE_API_URL` | 使用示範回應，不連線（Netlify 靜態版照樣可操作） |
+| 任何情境設 `VITE_CHAT_MOCK=1` | 強制使用示範回應 |
 
 ## 設計
 

@@ -1,0 +1,95 @@
+{
+  "status": "matched",
+  "reply": "謝謝你願意分享這些，我幫你找了幾位可能適合的諮商師，可以看看他們的介紹 👇",
+  "turn": 2,
+  "extracted": {
+    "language": "中文",
+    "pain_points": [
+      "跨代衝突",
+      "職場壓力"
+    ],
+    "budget_cad": 3000.0
+  },
+  "missing_fields": [],
+  "crisis": null,
+  "matches": [
+    {
+      "id": "t_01",
+      "name": "Dr. Sarah Lin, RCC",
+      "credential": "RCC",
+      "languages": [
+        "中文",
+        "英文"
+      ],
+      "specialties": [
+        "跨代衝突",
+        "職場壓力",
+        "移民適應"
+      ],
+      "rate_per_session": 185.0,
+      "currency": "CAD",
+      "free_intake": true,
+      "location": "Richmond, BC (線上 / 實體)",
+      "bio": "第一代移民背景，專注華人家庭代際溝通與北美職場文化調適。",
+      "score": 95.0,
+      "match_reasons": [
+        "語言相符：中文",
+        "專長命中：跨代衝突、職場壓力",
+        "預算可負擔約 16 次",
+        "提供免費初談"
+      ],
+      "why_she_gets_you": "Sarah 自己也是第一代移民，很懂夾在父母期待與北美職場之間的那種累。她可以用中文陪你整理和爸媽的對話方式，也能一起看看工作壓力從哪裡來。"
+    },
+    {
+      "id": "t_04",
+      "name": "Kevin Chan, RCC",
+      "credential": "RCC",
+      "languages": [
+        "中文",
+        "英文"
+      ],
+      "specialties": [
+        "跨代衝突",
+        "文化認同"
+      ],
+      "rate_per_session": 160.0,
+      "currency": "CAD",
+      "free_intake": false,
+      "location": "Richmond, BC (線上)",
+      "bio": "在溫哥華長大的第二代，擅長陪伴年輕人處理與父母之間的文化落差。",
+      "score": 80.0,
+      "match_reasons": [
+        "語言相符：中文",
+        "專長命中：跨代衝突",
+        "預算可負擔約 18 次"
+      ],
+      "why_she_gets_you": "Kevin 是在溫哥華長大的第二代，特別擅長處理「父母不懂我在這邊的生活」這類落差，能幫你找到既不委屈自己、又不傷感情的溝通方式。"
+    },
+    {
+      "id": "t_09",
+      "name": "Grace Wu, CCC",
+      "credential": "CCC",
+      "languages": [
+        "中文",
+        "英文"
+      ],
+      "specialties": [
+        "職場壓力",
+        "焦慮情緒"
+      ],
+      "rate_per_session": 210.0,
+      "currency": "CAD",
+      "free_intake": true,
+      "location": "Vancouver, BC (線上)",
+      "bio": "曾任科技業 HR，熟悉移民在北美職場的升遷與溝通壓力。",
+      "score": 75.0,
+      "match_reasons": [
+        "語言相符：中文",
+        "專長命中：職場壓力",
+        "預算可負擔約 14 次",
+        "提供免費初談"
+      ],
+      "why_she_gets_you": "Grace 曾在科技業做 HR，對移民在職場的壓力很有共鳴，如果工作是你和家人爭執的導火線，她可以先幫你把工作這一塊理清楚。"
+    }
+  ]
+}
