@@ -1,0 +1,56 @@
+/**
+ * Feature flags
+ *
+ * 優先順序（後者覆蓋前者）：
+ *   1. 下方 defaults
+ *   2. 建置時環境變數：VITE_SHOW_EVENTS=false、VITE_SHOW_TESTIMONIALS=true …
+ *   3. 網址參數（方便 QA / Demo）：?flags=show_testimonials,show_events=0
+ */
+export type FlagName =
+  | 'show_events'
+  | 'show_testimonials'
+  | 'show_about_story'
+  | 'show_review_notes'
+
+const defaults: Record<FlagName, boolean> = {
+  show_events: true,
+  // 未取得真實、經同意的見證前，一律隱藏。
+  show_testimonials: false,
+  // 只顯示品牌命名由來；創辦人故事待補，不會被虛構。
+  show_about_story: true,
+  // 顯示「待查證／待確認／待補」標記，正式上線前改為 false。
+  show_review_notes: true,
+}
+
+const envMap: Record<FlagName, string | undefined> = {
+  show_events: import.meta.env.VITE_SHOW_EVENTS,
+  show_testimonials: import.meta.env.VITE_SHOW_TESTIMONIALS,
+  show_about_story: import.meta.env.VITE_SHOW_ABOUT_STORY,
+  show_review_notes: import.meta.env.VITE_SHOW_REVIEW_NOTES,
+}
+
+const isFlag = (name: string): name is FlagName => name in defaults
+
+const parseBool = (v: string) => !['0', 'false', 'off', 'no'].includes(v.toLowerCase())
+
+function resolveFlags(): Record<FlagName, boolean> {
+  const flags = { ...defaults }
+
+  for (const name of Object.keys(envMap) as FlagName[]) {
+    const v = envMap[name]
+    if (v !== undefined && v !== '') flags[name] = parseBool(v)
+  }
+
+  if (typeof window !== 'undefined') {
+    const param = new URLSearchParams(window.location.search).get('flags')
+    if (param) {
+      for (const entry of param.split(',')) {
+        const [rawName, rawValue] = entry.trim().split('=')
+        if (isFlag(rawName)) flags[rawName] = rawValue === undefined ? true : parseBool(rawValue)
+      }
+    }
+  }
+  return flags
+}
+
+export const flags = resolveFlags()

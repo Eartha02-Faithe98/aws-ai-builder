@@ -1,0 +1,26 @@
+# Netlify static deploy — NewPage Health landing page (Hackathon prototype)
+# The site lives in /landing; nothing else in this repository is built or published.
+
+[build]
+  base = "landing"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 requires Node ^20.19 or >=22.12
+  NODE_VERSION = "22"
+
+# Hashed build assets (JS, CSS, fonts, images) can be cached forever
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    # Prototype with unverified figures: keep it out of search results
+    X-Robots-Tag = "noindex, nofollow"
