@@ -316,13 +316,9 @@ function hand(
   ctx.restore()
 }
 
-export const handsArt: Painter = (ctx) => {
-  // 指尖之間的暖光
-  ctx.fillStyle = rad(ctx, 500, 482, 115, O, 0.6, 0)
-  ctx.beginPath()
-  ctx.arc(500, 482, 115, 0, Math.PI * 2)
-  ctx.fill()
+/* 雙手拆成三層（左手／右手／指尖暖光），讓 Hero 可以分別做「緩慢靠近」的動態。 */
 
+export const handLeftArt: Painter = (ctx) => {
   // 左手：放鬆、食指微微下垂
   hand(ctx, {
     x: 170,
@@ -338,7 +334,9 @@ export const handsArt: Painter = (ctx) => {
     ],
     thumb: { base: [70, -46], angle: -0.55, length: 96, width: 36, curl: 0.45 },
   })
+}
 
+export const handRightArt: Painter = (ctx) => {
   // 右手：由右上伸來，食指伸直
   hand(ctx, {
     x: 840,
@@ -355,6 +353,14 @@ export const handsArt: Painter = (ctx) => {
     ],
     thumb: { base: [70, -46], angle: -0.7, length: 88, width: 34, curl: 0.7 },
   })
+}
+
+export const handsSparkArt: Painter = (ctx) => {
+  // 指尖之間的暖光
+  ctx.fillStyle = rad(ctx, 500, 482, 115, O, 0.6, 0)
+  ctx.beginPath()
+  ctx.arc(500, 482, 115, 0, Math.PI * 2)
+  ctx.fill()
 
   // 幾顆飄在指尖之間的暖橘粒子
   for (const [x, y, r, a] of [
@@ -369,4 +375,11 @@ export const handsArt: Painter = (ctx) => {
     ctx.arc(x, y, r, 0, Math.PI * 2)
     ctx.fill()
   }
+}
+
+/** 完整雙手（三層合成）。 */
+export const handsArt: Painter = (ctx) => {
+  handsSparkArt(ctx)
+  handLeftArt(ctx)
+  handRightArt(ctx)
 }

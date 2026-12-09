@@ -6,9 +6,8 @@ import { t, type CopyKey } from '../content/i18n'
 import { useDemoFlow } from '../components/DemoFlow'
 
 const links: { href: string; key: CopyKey; show: boolean }[] = [
-  { href: '#scenes', key: 'nav.scenes', show: true },
+  { href: '#scene-1', key: 'nav.scenes', show: true },
   { href: '#how', key: 'nav.how', show: true },
-  { href: '#events', key: 'nav.events', show: flags.show_events },
   { href: '#trust', key: 'nav.trust', show: true },
   { href: '#about', key: 'nav.about', show: flags.show_about_story },
 ]

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 粉圓完整字型檔（4.7 MB）不進版控；重新子集化時再下載，見 scripts/subset-huninn.py
+scripts/fonts-src/*.ttf

@@ -4,14 +4,15 @@ import { DemoFlowProvider } from './components/DemoFlow'
 import { ReviewBadge } from './components/Review'
 import { Nav } from './sections/Nav'
 import { Hero } from './sections/Hero'
-import { Scenes } from './sections/Scenes'
-import { How } from './sections/How'
-import { Events } from './sections/Events'
-import { Trust } from './sections/Trust'
+import { SceneFeature, SceneShowcase } from './sections/Scenes'
+import { Value } from './sections/Value'
 import { Testimonials } from './sections/Testimonials'
-import { About } from './sections/About'
-import { Closing } from './sections/Closing'
+import { Footer } from './sections/Footer'
 
+/**
+ * 首頁資訊架構（v1 改版）
+ * Hero → 場景一（照片）→ 場景二～四（同區塊切換）→ 服務流程＋信任＋CTA（同一區塊）→ Footer
+ */
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -19,14 +20,12 @@ export default function App() {
         <Nav />
         <main>
           <Hero />
-          <Scenes />
-          <How />
-          {flags.show_events && <Events />}
-          <Trust />
+          <SceneFeature />
+          <SceneShowcase />
+          <Value />
           {flags.show_testimonials && <Testimonials />}
-          {flags.show_about_story && <About />}
         </main>
-        <Closing />
+        <Footer />
         <ReviewBadge />
       </DemoFlowProvider>
     </MotionConfig>

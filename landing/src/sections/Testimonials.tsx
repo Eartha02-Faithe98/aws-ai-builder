@@ -13,7 +13,6 @@ export function Testimonials() {
     <section id="testimonials" className="testimonials" aria-labelledby="testimonials-title">
       <div className="container">
         <FadeIn className="section-head">
-          <p className="section-index">05</p>
           <p className="section-label">{t('testimonials.section')}</p>
         </FadeIn>
         <RevealLines lines={[t('testimonials.title')]} id="testimonials-title" className="section-title" />

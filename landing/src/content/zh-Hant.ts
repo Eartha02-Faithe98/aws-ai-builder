@@ -109,6 +109,12 @@ export const zhHant = {
   'nav.cta': '開始配對',
   'nav.home': '回到頁首',
 
+  'showcase.title': '你可能也經歷過這些時刻',
+  'showcase.prev': '上一個場景',
+  'showcase.next': '下一個場景',
+  'showcase.tabs': '選擇場景',
+  'scene1.photoTag': '聊聊心事',
+  'a11y.scene1Photo': '插畫：女兒與母親坐在小圓桌兩側聊天，背景是溫暖的夕陽與山景',
   'a11y.heroArt': '點陣插畫：兩隻手緩緩靠近，指尖之間有一點暖光',
   'a11y.scene1Art': '點陣插畫：深夜關著的房門，門縫透出光',
   'a11y.scene2Art': '點陣插畫：一個人把話吞回去，對話框逐漸淡去',

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { animate, motion, useInView, useReducedMotion } from 'motion/react'
+import { phrases } from './segment'
+import { Phrases } from './Phrases'
 
 export const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -44,7 +46,7 @@ export function RevealLines({
               }),
             }}
           >
-            {line}
+            <Phrases text={line} />
           </motion.span>
         </span>
       ))}
@@ -57,32 +59,41 @@ export function RevealChars({
   lines,
   className,
   delay = 0,
+  id,
+  hints,
 }: {
   lines: string[]
   className?: string
   delay?: number
+  id?: string
+  /** 每一行的手動斷點，見 segment.ts */
+  hints?: (string[] | undefined)[]
 }) {
   const reduce = useReducedMotion()
   let n = 0
   return (
-    <h1 className={className}>
+    <h1 className={className} id={id}>
       {lines.map((line, li) => (
         <span className="char-line" key={li}>
-          {Array.from(line).map((ch, ci) => {
-            const i = n++
-            return (
-              <motion.span
-                key={ci}
-                className="char"
-                aria-hidden="true"
-                initial={reduce ? false : { opacity: 0, y: '0.35em', filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: '0em', filter: 'blur(0px)' }}
-                transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.045 }}
-              >
-                {ch}
-              </motion.span>
-            )
-          })}
+          {phrases(line, hints?.[li]).map((phrase, pi) => (
+            <span className="phrase" key={pi}>
+              {Array.from(phrase).map((ch, ci) => {
+                const i = n++
+                return (
+                  <motion.span
+                    key={ci}
+                    className="char"
+                    aria-hidden="true"
+                    initial={reduce ? false : { opacity: 0, y: '0.35em', filter: 'blur(8px)' }}
+                    animate={{ opacity: 1, y: '0em', filter: 'blur(0px)' }}
+                    transition={{ duration: 0.8, ease: EASE, delay: delay + i * 0.035 }}
+                  >
+                    {ch}
+                  </motion.span>
+                )
+              })}
+            </span>
+          ))}
         </span>
       ))}
       <span className="sr-only">{lines.join('')}</span>

@@ -181,5 +181,10 @@ export function Halftone({
     }
   }, [painter, step, mode, originX, originY, interactive, ambient, fit, reduce])
 
-  return <canvas ref={canvasRef} className={className} role="img" aria-label={label} />
+  // label 為空字串時視為裝飾圖層（由外層容器提供替代文字）
+  return label ? (
+    <canvas ref={canvasRef} className={className} role="img" aria-label={label} />
+  ) : (
+    <canvas ref={canvasRef} className={className} aria-hidden="true" />
+  )
 }
