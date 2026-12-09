@@ -1,0 +1,17 @@
+{
+  "status": "error",
+  "reply": "抱歉，系統剛剛有點忙不過來，請稍後按「重試」再試一次。如果你現在需要立即幫助，請撥打或傳訊 988，緊急危險請撥 911。",
+  "turn": 0,
+  "extracted": {
+    "language": null,
+    "pain_points": [],
+    "budget_cad": null
+  },
+  "missing_fields": [
+    "language",
+    "pain_points",
+    "budget_cad"
+  ],
+  "crisis": null,
+  "matches": null
+}

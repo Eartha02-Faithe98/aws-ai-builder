@@ -1,0 +1,33 @@
+{
+  "status": "crisis_alert",
+  "reply": "謝謝你願意說出來，聽起來你現在承受很多。你的安全最重要，請現在就聯絡下面的求助資源，他們 24 小時都有人可以陪你。如果有立即危險，請撥打 911。",
+  "turn": 1,
+  "extracted": {
+    "language": null,
+    "pain_points": [],
+    "budget_cad": null
+  },
+  "missing_fields": [
+    "language",
+    "pain_points",
+    "budget_cad"
+  ],
+  "crisis": {
+    "level": "high",
+    "resources": [
+      {
+        "name": "9-8-8 自殺危機熱線",
+        "contact": "撥打或傳訊 988",
+        "hours": "24/7",
+        "note": "加拿大全國，提供英法語"
+      },
+      {
+        "name": "緊急求助",
+        "contact": "911",
+        "hours": "24/7",
+        "note": "有立即危險時"
+      }
+    ]
+  },
+  "matches": null
+}

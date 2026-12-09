@@ -1,0 +1,19 @@
+{
+  "status": "collecting",
+  "reply": "你比較希望用中文還是英文跟諮商師聊呢？兩種都可以也沒問題。",
+  "turn": 1,
+  "extracted": {
+    "language": null,
+    "pain_points": [
+      "跨代衝突",
+      "職場壓力"
+    ],
+    "budget_cad": null
+  },
+  "missing_fields": [
+    "language",
+    "budget_cad"
+  ],
+  "crisis": null,
+  "matches": null
+}
