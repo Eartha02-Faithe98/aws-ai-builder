@@ -1694,6 +1694,62 @@ button {
 .chat {
   gap: 12px;
 }
+/* 版面用的包裝層：對話框裡不影響排版；/chat 全頁另見 src/chat/chat-page.css */
+.chat-scroll,
+.chat-column,
+.chat-dock {
+  display: contents;
+}
+/* 右下角：開啟 /chat 獨立 AI 對話 */
+.chat-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 18px 40px -16px rgba(0, 46, 76, 0.6);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.chat-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px -16px rgba(0, 46, 76, 0.7);
+}
+.chat-fab:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.chat-fab svg {
+  flex: none;
+}
+@media (max-width: 640px) {
+  .chat-fab {
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    padding: 0;
+    justify-content: center;
+  }
+  .chat-fab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
 .chat-open {
   align-self: flex-start;
   margin-top: 4px;

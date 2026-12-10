@@ -78,6 +78,11 @@ export function newChat(answers: (CopyKey | null)[]): ChatState {
   }
 }
 
+/** /chat 獨立頁：不需要先填問卷，沒有開場白（先顯示歡迎畫面），欄位全部由對話取得。 */
+export function newStandaloneChat(): ChatState {
+  return { ...newChat([]), seed: 'standalone', history: [], bubbles: [] }
+}
+
 /** 使用者已經開始聊了嗎？（開始後改問卷答案也不會重置對話） */
 export const hasStarted = (c: ChatState) => c.pending || c.bubbles.some((b) => b.role === 'user')
 

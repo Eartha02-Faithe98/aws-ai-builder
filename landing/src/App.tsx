@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react'
 import { flags } from './config/flags'
 import { DemoFlowProvider } from './components/DemoFlow'
 import { ReviewBadge } from './components/Review'
+import { ChatLauncher } from './components/ChatLauncher'
 import { Nav } from './sections/Nav'
 import { Hero } from './sections/Hero'
 import { SceneFeature, SceneShowcase } from './sections/Scenes'
@@ -27,6 +28,7 @@ export default function App() {
         </main>
         <Footer />
         <ReviewBadge />
+        {flags.show_ai_chat && <ChatLauncher />}
       </DemoFlowProvider>
     </MotionConfig>
   )

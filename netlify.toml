@@ -10,6 +10,17 @@
   # Vite 8 requires Node ^20.19 or >=22.12
   NODE_VERSION = "22"
 
+# /chat 獨立 AI 助手：dist/chat/index.html。沒有結尾斜線或重新整理子路徑時也回到同一頁
+[[redirects]]
+  from = "/chat"
+  to = "/chat/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/chat/*"
+  to = "/chat/index.html"
+  status = 200
+
 # Hashed build assets (JS, CSS, fonts, images) can be cached forever
 [[headers]]
   for = "/assets/*"

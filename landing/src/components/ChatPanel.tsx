@@ -18,6 +18,12 @@ interface Props {
   headingRef: Ref<HTMLHeadingElement>
   onBack: () => void
   onRestart: () => void
+  /** dialog：問卷對話框裡（原本的樣子）；page：/chat 獨立全頁。 */
+  variant?: 'dialog' | 'page'
+  /** page：還沒開始聊時置中的歡迎畫面。 */
+  welcome?: ReactNode
+  /** page：快速提問，點了直接送出。 */
+  prompts?: string[]
 }
 
 const SLOW_MS = 10_000
@@ -81,7 +87,13 @@ function Analysis({ chat }: { chat: ChatState }) {
     ['chat.analysis.source', copy(`chat.source.${chat.nluSource ?? 'none'}`)],
   ]
   return (
-    <details className="chat-analysis">
+    <details
+      className="chat-analysis"
+      onToggle={(e) => {
+        const el = e.currentTarget
+        if (el.open) window.setTimeout(() => el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 0)
+      }}
+    >
       <summary>{t('chat.analysis.title')}</summary>
       <dl>
         {rows.map(([k, v]) => (
@@ -107,7 +119,9 @@ function Analysis({ chat }: { chat: ChatState }) {
   )
 }
 
-export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart }: Props) {
+export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, variant = 'dialog', welcome, prompts = [] }: Props) {
+  const isPage = variant === 'page'
+  const scrollRef = useRef<HTMLDivElement>(null)
   const [slow, setSlow] = useState(false)
   const [agree, setAgree] = useState(false)
   const [backendMock, setBackendMock] = useState(false)
@@ -126,8 +140,10 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart }: Prop
   const demoReplies = isMockMode || backendMock
 
   useEffect(() => {
-    logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' })
-  }, [bubbles, pending])
+    // 對話框：只捲對話紀錄；全頁：整個訊息區一起捲（含推薦卡片）
+    const el = isPage ? scrollRef.current : logRef.current
+    el?.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }, [bubbles, pending, status, isPage])
 
   useEffect(() => {
     if (!pending && refocus.current) {
@@ -189,119 +205,145 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart }: Prop
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) submit(e)
   }
 
-  const backButton = (
+  const started = pending || bubbles.some((b) => b.role === 'user')
+
+  const backButton = isPage ? null : (
     <button type="button" className="btn btn-ghost btn-sm" onClick={onBack}>
       {t('chat.back')}
     </button>
   )
 
   return (
-    <div className="demo-body chat">
-      <h2 id="demo-heading" className="demo-q" tabIndex={-1} ref={headingRef}>
+    <div className={isPage ? 'chat chat-page-body' : 'demo-body chat'}>
+      <h2 id="demo-heading" className={isPage ? 'sr-only' : 'demo-q'} tabIndex={-1} ref={headingRef}>
         {t('chat.title')}
       </h2>
-      {demoReplies && <p className="chat-mode">{t('chat.mockNotice')}</p>}
 
-      {!chat.consented ? (
-        <div className="chat-consent">
-          <p className="chat-card-title">{t('chat.consent.title')}</p>
-          <p>{t(demoReplies ? 'chat.consent.bodyMock' : 'chat.consent.body')}</p>
-          <label className="chat-consent-check">
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-            <span>{t('chat.consent.agree')}</span>
-          </label>
-          <div className="demo-actions">
-            {backButton}
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={!agree}
-              onClick={() => {
-                update(chat.id, (c) => ({ ...c, consented: true }))
-                refocus.current = true
-                window.setTimeout(() => inputRef.current?.focus(), 0)
-              }}
-            >
-              {t('chat.consent.start')}
-            </button>
-          </div>
-        </div>
-      ) : (
-        <>
-          <div className="chat-log" ref={logRef} role="log" aria-live="polite" aria-relevant="additions">
-            {bubbles.map((b, i) => (
-              <p key={i} className={`chat-bubble is-${b.role}${b.isError ? ' is-error' : ''}`}>
-                {b.content}
-              </p>
-            ))}
-            {pending && (
-              <p className="chat-bubble is-assistant is-pending">
-                <span className="chat-dots" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </span>
-                {t(slow ? 'chat.slow' : 'chat.thinking')}
-              </p>
-            )}
-          </div>
+      <div className="chat-scroll" ref={scrollRef}>
+        <div className="chat-column">
+          {demoReplies && <p className="chat-mode">{t('chat.mockNotice')}</p>}
+          {isPage && !started && welcome}
 
-          {status === 'crisis_alert' && chat.crisis && (
-            <div className="chat-card chat-crisis" role="alert">
-              <p className="chat-card-title">{t('chat.crisisTitle')}</p>
-              <ul>
-                {chat.crisis.map((r) => (
-                  <li key={r.name}>
-                    <strong>{r.name}</strong>：{r.contact}（{r.hours}）{r.note && `・${r.note}`}
-                  </li>
-                ))}
-              </ul>
+          {!chat.consented ? (
+            <div className="chat-consent">
+              <p className="chat-card-title">{t('chat.consent.title')}</p>
+              <p>{t(demoReplies ? 'chat.consent.bodyMock' : 'chat.consent.body')}</p>
+              <label className="chat-consent-check">
+                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+                <span>{t('chat.consent.agree')}</span>
+              </label>
+              <div className="demo-actions">
+                {backButton}
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={!agree}
+                  onClick={() => {
+                    update(chat.id, (c) => ({ ...c, consented: true }))
+                    refocus.current = true
+                    window.setTimeout(() => inputRef.current?.focus(), 0)
+                  }}
+                >
+                  {t('chat.consent.start')}
+                </button>
+              </div>
             </div>
-          )}
-
-          {status === 'matched' &&
-            (chat.matches?.length ? (
-              <>
-                {chat.matchStatus === 'alternatives_available' && (
-                  <p className="chat-mode">{t('chat.alternatives')}</p>
-                )}
-                <ul className="chat-matches">
-                  {chat.matches.map((m) => (
-                    <li key={m.id} className="chat-card">
-                      <p className="chat-card-title">
-                        {m.name}
-                        {m.is_demo && <span className="chat-card-badge">{t('chat.demoBadge')}</span>}
-                      </p>
-                      <p className="chat-card-meta">
-                        {t('chat.card.languages')}：{m.languages.join('・')}
-                        {m.code_switch && `・${t('chat.card.codeSwitch')}`}
-                      </p>
-                      <p className="chat-card-meta">
-                        {t('chat.card.specialties')}：{m.specialties.join('、')}
-                      </p>
-                      <p className="chat-card-meta">
-                        {t('chat.card.fee')}：
-                        {m.rate_per_session !== null
-                          ? `${fmtCad(m.rate_per_session)} / ${t('chat.perSession')}`
-                          : t('chat.card.feeUnknown')}
-                        {m.free_intake && `・${t('chat.freeIntake')}`}
-                      </p>
-                      <ul className="chat-reasons" aria-label={t('chat.card.reasons')}>
-                        {m.match_reasons.map((r) => (
-                          <li key={r}>{r}</li>
-                        ))}
-                      </ul>
+          ) : (
+            <>
+              {isPage && !started && prompts.length > 0 && (
+                <ul className="chat-prompts" aria-label={t('chat.page.promptsLabel')}>
+                  {prompts.map((p) => (
+                    <li key={p}>
+                      <button type="button" className="chat-prompt" onClick={() => void send(p)}>
+                        {p}
+                      </button>
                     </li>
                   ))}
                 </ul>
-                {chat.matches.some((m) => m.is_demo) && <p className="chat-note">{t('chat.demoDataNote')}</p>}
-              </>
-            ) : (
-              <div className="chat-card chat-pending-card">{t('chat.noMatch')}</div>
-            ))}
+              )}
 
-          {flags.show_ai_analysis && chat.turn > 0 && <Analysis chat={chat} />}
+              {(!isPage || started || bubbles.length > 0) && (
+                <div className="chat-log" ref={logRef} role="log" aria-live="polite" aria-relevant="additions">
+                  {bubbles.map((b, i) => (
+                    <p key={i} className={`chat-bubble is-${b.role}${b.isError ? ' is-error' : ''}`}>
+                      {b.content}
+                    </p>
+                  ))}
+                  {pending && (
+                    <p className="chat-bubble is-assistant is-pending">
+                      <span className="chat-dots" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                      {t(slow ? 'chat.slow' : 'chat.thinking')}
+                    </p>
+                  )}
+                </div>
+              )}
 
+              {status === 'crisis_alert' && chat.crisis && (
+                <div className="chat-card chat-crisis" role="alert">
+                  <p className="chat-card-title">{t('chat.crisisTitle')}</p>
+                  <ul>
+                    {chat.crisis.map((r) => (
+                      <li key={r.name}>
+                        <strong>{r.name}</strong>：{r.contact}（{r.hours}）{r.note && `・${r.note}`}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {status === 'matched' &&
+                (chat.matches?.length ? (
+                  <>
+                    {chat.matchStatus === 'alternatives_available' && (
+                      <p className="chat-mode">{t('chat.alternatives')}</p>
+                    )}
+                    <ul className="chat-matches">
+                      {chat.matches.map((m) => (
+                        <li key={m.id} className="chat-card">
+                          <p className="chat-card-title">
+                            {m.name}
+                            {m.is_demo && <span className="chat-card-badge">{t('chat.demoBadge')}</span>}
+                          </p>
+                          <p className="chat-card-meta">
+                            {t('chat.card.languages')}：{m.languages.join('・')}
+                            {m.code_switch && `・${t('chat.card.codeSwitch')}`}
+                          </p>
+                          <p className="chat-card-meta">
+                            {t('chat.card.specialties')}：{m.specialties.join('、')}
+                          </p>
+                          <p className="chat-card-meta">
+                            {t('chat.card.fee')}：
+                            {m.rate_per_session !== null
+                              ? `${fmtCad(m.rate_per_session)} / ${t('chat.perSession')}`
+                              : t('chat.card.feeUnknown')}
+                            {m.free_intake && `・${t('chat.freeIntake')}`}
+                          </p>
+                          <ul className="chat-reasons" aria-label={t('chat.card.reasons')}>
+                            {m.match_reasons.map((r) => (
+                              <li key={r}>{r}</li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                    {chat.matches.some((m) => m.is_demo) && <p className="chat-note">{t('chat.demoDataNote')}</p>}
+                  </>
+                ) : (
+                  <div className="chat-card chat-pending-card">{t('chat.noMatch')}</div>
+                ))}
+
+              {flags.show_ai_analysis && chat.turn > 0 && <Analysis chat={chat} />}
+            </>
+          )}
+        </div>
+      </div>
+
+      {chat.consented && (
+        <div className="chat-dock">
           {finished ? (
             <div className="demo-actions">
               {backButton}
@@ -321,8 +363,8 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart }: Prop
                 }}
                 onKeyDown={onKeyDown}
                 maxLength={MAX_MESSAGE_LENGTH}
-                rows={2}
-                placeholder={t('chat.placeholder')}
+                rows={isPage ? 1 : 2}
+                placeholder={t(isPage ? 'chat.page.placeholder' : 'chat.placeholder')}
                 aria-label={t('chat.inputLabel')}
                 disabled={pending}
               />
@@ -345,7 +387,8 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart }: Prop
               </div>
             </form>
           )}
-        </>
+          {isPage && <p className="chat-footnote">{t('chat.page.footnote')}</p>}
+        </div>
       )}
     </div>
   )
