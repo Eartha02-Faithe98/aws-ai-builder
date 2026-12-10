@@ -77,6 +77,10 @@ netlify deploy --build --prod
 
 ## BCACC 名錄媒合（正式站設定）
 
+> ⚠️ **不可透過 Netlify 網頁直接上傳 ZIP 或資料夾（拖放 / Build from drop）。** 那樣建置的 Functions 不含名錄，
+> `/health` 會變成 `dataset_ready:false`、`llm_ready:false`，聊天室顯示「API Error」。一律用下面的 CLI 步驟
+> （或 repo 外的 `deploy-production.bat`）部署。
+
 只有一組存取碼：`DEMO_ACCESS_CODE`。`COUNSELLOR_DATASET=bcacc_research` 時，通過存取碼的使用者直接用 18 位 BCACC 名錄媒合；
 沒設定（或 `demo`）時用 6 位虛構諮商師（本機開發與測試用）。名錄 JSON 不進 Git、不進前端、不在公開靜態目錄，
 只打包進 `chat` 與 `health` Function（`netlify.toml` 的 `included_files`；health 只回 `dataset_ready` 布林值）。
