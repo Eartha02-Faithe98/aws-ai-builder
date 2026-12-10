@@ -104,3 +104,5 @@ class ChatResponse(BaseModel):
     intent: Optional[str] = None  # 本輪意圖，例如 share_concern、language_preference、crisis_support
     match_status: Optional[MatchStatus] = None
     nlu_source: Optional[Literal["llm", "mock"]] = None
+    tags_ai: list[str] = Field(default_factory=list)  # 本輪由 AI 模型標註的標籤
+    tags_rules: list[str] = Field(default_factory=list)  # 本輪由關鍵字規則補標的標籤

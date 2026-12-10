@@ -57,6 +57,11 @@ function applyResponse(c: ChatState, text: string, res: ChatResponse): ChatState
     intent: res.intent ?? null,
     matchStatus: res.match_status ?? null,
     nluSource: res.nlu_source ?? null,
+    tagSources: {
+      ...Object.fromEntries((res.tags_rules ?? []).map((x) => [x, 'rule' as const])),
+      ...c.tagSources,
+      ...Object.fromEntries((res.tags_ai ?? []).map((x) => [x, 'ai' as const])),
+    },
   }
 }
 
@@ -78,11 +83,15 @@ function Analysis({ chat }: { chat: ChatState }) {
       'chat.analysis.tags',
       e.tags.length ? (
         <span className="chat-tags">
-          {e.tags.map((x) => (
-            <code key={x} title={tagLabel(x)}>
-              {x}
-            </code>
-          ))}
+          {e.tags.map((x) => {
+            const src = chat.tagSources[x]
+            return (
+              <code key={x} title={tagLabel(x)} className={src ? `is-${src}` : undefined}>
+                {x}
+                {src && <small>{t(src === 'ai' ? 'chat.analysis.byAi' : 'chat.analysis.byRule')}</small>}
+              </code>
+            )
+          })}
         </span>
       ) : (
         t('chat.analysis.unknown')

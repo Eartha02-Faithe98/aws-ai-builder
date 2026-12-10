@@ -17,6 +17,7 @@ status == "matched" 時呼叫 matching.match()（規則媒合，虛構示範資�
 """
 from __future__ import annotations
 
+import logging
 import os
 import threading
 import time
@@ -29,6 +30,8 @@ from fastapi.responses import JSONResponse
 from tests._dotenv import load_dotenv
 
 load_dotenv()  # 讀 repo 根目錄的 .env；已設定的環境變數不會被覆蓋
+# chatbot 的 log 只有供應商、延遲、token 數與錯誤類型，不含使用者訊息
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
 from chatbot import CONTRACT_VERSION, chat_turn, reply_in_english  # noqa: E402
 from chatbot.schema import ChatRequest, ChatResponse  # noqa: E402

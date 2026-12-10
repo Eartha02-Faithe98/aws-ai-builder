@@ -2043,6 +2043,21 @@ button {
   background: var(--bg-2);
   font-size: 0.78rem;
 }
+.chat-tags code small {
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.7rem;
+}
+.chat-tags code.is-ai small {
+  background: var(--navy);
+  color: #fff;
+}
+.chat-tags code.is-rule small {
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+}
 .chat-analysis-reason {
   display: block;
 }

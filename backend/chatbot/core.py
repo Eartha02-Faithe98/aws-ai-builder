@@ -74,21 +74,30 @@ def chat_turn(req: ChatRequest) -> ChatResponse:
             delta, reply, risk, declined = llm_step(req)
 
         # 標籤：AI（或示範規則）標的 + 關鍵字補標；使用者說不知道預算 = 保險不確定
+        # 來源分開記：AI 標的（含 AI 判斷的困擾）vs 關鍵字規則補標（示範模式全部算規則）
+        ai_tags = [] if source == "mock" else tagging.merge_tags(
+            delta.tags, [tagging.PAIN_TO_TAG[p] for p in delta.pain_points if p in tagging.PAIN_TO_TAG])
         turn_tags = tagging.merge_tags(delta.tags, tagging.tag_text(req.message))
         # 示範規則的「不知道」很寬鬆，只在只剩預算沒問時才算；AI 模式由模型判斷
         if declined and delta.budget_cad is None and (
                 source == "llm" or req.extracted.missing_fields() == ["budget_cad"]):
             turn_tags = tagging.merge_tags(turn_tags, ["cov_unsure"])
+            if source == "llm":
+                ai_tags = tagging.merge_tags(ai_tags, ["cov_unsure"])
+        turn_tags = tagging.merge_tags(turn_tags, ai_tags)
+        rule_tags = [t for t in turn_tags if t not in ai_tags]
+        tag_info = {"tags_ai": ai_tags, "tags_rules": rule_tags}
         extracted = tagging.apply_tags(_merge(req.extracted, delta), turn_tags)
         missing = extracted.missing_fields()
-        intent = turn_intent(turn_tags)
+        # 意圖看「這一輪新出現」的標籤（AI 常把前幾輪的困擾標籤一起帶回來）
+        intent = turn_intent([t for t in turn_tags if t not in req.extracted.tags] or turn_tags)
 
         # 第二層護欄：LLM 判斷高風險
         if risk == "high":
             return ChatResponse(
                 status="crisis_alert", reply=guardrail.crisis_reply(english), turn=turn,
                 extracted=extracted, missing_fields=missing, crisis=guardrail.build_crisis(),
-                intent="crisis_support", nlu_source=source,
+                intent="crisis_support", nlu_source=source, **tag_info,
             )
 
         # 使用者明說不知道／不想給預算（cov_unsure）→ 預算不再是必填，直接媒合
@@ -98,11 +107,11 @@ def chat_turn(req: ChatRequest) -> ChatResponse:
             done = MATCHED_REPLY_EN if english else MATCHED_REPLY
             return ChatResponse(status="matched", reply=done, turn=turn,
                                 extracted=extracted, missing_fields=missing,
-                                intent=intent, nlu_source=source)
+                                intent=intent, nlu_source=source, **tag_info)
 
         return ChatResponse(status="collecting", reply=reply or QUESTIONS[missing[0]],
                             turn=turn, extracted=extracted, missing_fields=missing,
-                            intent=intent, nlu_source=source)
+                            intent=intent, nlu_source=source, **tag_info)
 
     except Exception:  # 契約：chat_turn 不丟例外
         log.exception("chat_turn failed")

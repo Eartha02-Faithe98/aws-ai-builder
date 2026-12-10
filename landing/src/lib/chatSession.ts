@@ -44,6 +44,8 @@ export interface ChatState {
   intent: string | null
   matchStatus: MatchStatus | null
   nluSource: 'llm' | 'mock' | null
+  /** 每個標籤最早由誰標出：ai = AI 模型，rule = 關鍵字規則（Demo 分析面板用） */
+  tagSources: Record<string, 'ai' | 'rule'>
 }
 
 let seq = 0
@@ -75,6 +77,7 @@ export function newChat(answers: (CopyKey | null)[]): ChatState {
     intent: null,
     matchStatus: null,
     nluSource: null,
+    tagSources: {},
   }
 }
 

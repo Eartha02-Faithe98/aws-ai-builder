@@ -88,6 +88,12 @@ def _call_gemini(system: str, messages: list[dict], schema: dict, timeout: float
         model=model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         contents=contents, config=config,
     )
+    u = getattr(resp, "usage_metadata", None)
+    if u is not None:  # 只記數字，不記內容
+        log.info("gemini usage model=%s prompt_tokens=%s output_tokens=%s thoughts_tokens=%s total_tokens=%s",
+                 getattr(resp, "model_version", None) or model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+                 u.prompt_token_count, u.candidates_token_count,
+                 getattr(u, "thoughts_token_count", None), u.total_token_count)
     return json.loads(resp.text)
 
 

@@ -63,3 +63,17 @@ def test_rate_limiter(monkeypatch):
     rl = RateLimiter()
     assert rl.allow("a") and rl.allow("a") and not rl.allow("a")
     assert rl.allow("b")
+
+
+def test_intent_uses_new_tags_when_ai_repeats_old_ones(monkeypatch):
+    """AI 每輪都帶回之前的困擾標籤時，意圖仍依本輪新標籤判斷（不呼叫真實 AI）。"""
+    import chatbot.llm as llm
+    monkeypatch.setenv("MOCK_LLM", "0")
+    monkeypatch.setattr(llm, "llm_step", lambda req: (
+        Extracted(language="中文", pain_points=["學業壓力", "焦慮情緒"],
+                  tags=["pain_academic_study", "pain_anxiety", "lang_mandarin", "lang_bilingual_codeswitch"]),
+        "好的", "none", False))
+    prev = Extracted(pain_points=["學業壓力", "焦慮情緒"], tags=["pain_academic_study", "pain_anxiety"])
+    r = respond(ChatRequest(message="我希望使用國語，有時候會中英夾雜。", extracted=prev, turn=1))
+    assert r.intent == "language_preference" and r.nlu_source == "llm"
+    assert "lang_mandarin" in r.tags_ai and not r.tags_rules

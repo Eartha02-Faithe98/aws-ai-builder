@@ -56,6 +56,9 @@ def test_force_match_at_turn_4():
 
 def test_error_never_raises(monkeypatch):
     monkeypatch.setenv("MOCK_LLM", "0")
+    # 不可呼叫真實 AI：repo 根目錄有 .env 時也要拿掉金鑰
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     r = chat_turn(ChatRequest(message="hello", turn=2))
     assert r.status == "error" and r.turn == 2  # error 不推進輪數
 

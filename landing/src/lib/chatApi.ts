@@ -73,6 +73,10 @@ export interface ChatResponse {
   intent?: string | null
   match_status?: MatchStatus | null
   nlu_source?: 'llm' | 'mock' | null
+  /** 本輪由 AI 模型標註的標籤 */
+  tags_ai?: string[]
+  /** 本輪由關鍵字規則補標的標籤 */
+  tags_rules?: string[]
 }
 
 export const MAX_MESSAGE_LENGTH = 500
@@ -191,11 +195,20 @@ async function mockChat(req: ChatRequest): Promise<ChatResponse> {
   }
   const extracted = applyTags(req.extracted, turnTags)
   const missing = missingFields(extracted)
-  const intent = intentOf(turnTags)
+  const newTags = turnTags.filter((x) => !req.extracted.tags.includes(x))
+  const intent = intentOf(newTags.length ? newTags : turnTags)
   const ready = !missing.length || (missing.join() === 'budget_cad' && coverageUnsure(extracted))
 
   if (!ready && turn < MAX_TURNS) {
-    return { ...base, status: 'collecting', reply: t(`chat.ask.${missing[0]}`), extracted, missing_fields: missing, intent }
+    return {
+      ...base,
+      status: 'collecting',
+      reply: t(`chat.ask.${missing[0]}`),
+      extracted,
+      missing_fields: missing,
+      intent,
+      tags_rules: turnTags,
+    }
   }
   const { status, matches } = match(extracted)
   return {
@@ -207,5 +220,6 @@ async function mockChat(req: ChatRequest): Promise<ChatResponse> {
     intent,
     match_status: status,
     matches,
+    tags_rules: turnTags,
   }
 }
