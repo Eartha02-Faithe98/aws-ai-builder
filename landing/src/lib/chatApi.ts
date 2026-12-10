@@ -59,9 +59,9 @@ export interface Match {
   bio: string
   is_demo?: boolean
   code_switch?: boolean
-  /** BCACC 內部展示：名錄研究資料（未查核、非正式合作） */
+  /** BCACC 名錄資料（未查核、非正式合作） */
   research_only?: boolean
-  /** BCACC 內部展示：原始名錄頁面 */
+  /** BCACC 原始名錄頁面 */
   source_url?: string
   score: number
   match_reasons: string[]

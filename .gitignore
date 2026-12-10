@@ -10,5 +10,5 @@ __pycache__/
 # Local Netlify folder
 .netlify
 
-# BCACC 內部展示資料：部署前才複製進來（npm run bcacc:stage），只打包進 chat Function，絕不進 Git
+# BCACC 名錄資料：部署前才複製進來（npm run bcacc:stage），只打包進 chat Function，絕不進 Git
 landing/netlify/private/

@@ -6,7 +6,7 @@ import stepPrompt from '../../../backend/data/step_prompt.json'
 import { MAX_HISTORY, MAX_MESSAGE_LENGTH, chatTurn } from '../../src/lib/chatCore'
 import type { ChatRequest, ChatResponse } from '../../src/lib/chatApi'
 import { geminiStep } from '../lib/gemini'
-import { allow, checkAccess, env, hasResearchAccess, isMock, json } from '../lib/guard'
+import { allow, checkAccess, env, isMock, json, researchEnabled } from '../lib/guard'
 import { researchProfiles, withResearchDetails } from '../lib/research'
 
 export const config = {
@@ -62,7 +62,7 @@ export default async (req: Request, context: { ip?: string }) => {
 
   const access = checkAccess(req)
   if (access === 'missing_config') {
-    console.error('DEMO_ACCESS_CODE is not set; refusing real-AI requests')
+    console.error('DEMO_ACCESS_CODE is not set; refusing requests (real AI or BCACC dataset)')
     return json({ detail: 'Service not configured' }, 503)
   }
   if (access === 'denied') return json({ detail: 'Invalid access code' }, 401)
@@ -79,9 +79,9 @@ export default async (req: Request, context: { ip?: string }) => {
   const chatReq = parseRequest(body)
   if (!chatReq) return json({ detail: 'Invalid request' }, 422)
 
-  // BCACC 內部展示：只有內部授權碼才會載入名錄；載入失敗回 503，不會默默改用其他資料
+  // BCACC 名錄模式：已通過存取碼才會走到這裡；載入失敗回 503，不會默默改用虛構資料
   let profiles = null
-  if (hasResearchAccess(req)) {
+  if (researchEnabled()) {
     try {
       profiles = researchProfiles()
     } catch (err) {

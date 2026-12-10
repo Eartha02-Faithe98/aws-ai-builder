@@ -1,8 +1,8 @@
 /**
- * BCACC 內部展示資料（只在伺服器端）。
+ * BCACC 名錄資料（只在伺服器端）。
  *
  * - 名錄 JSON 不進 Git、不打包進前端：執行時從 BCACC_DATA_PATH 讀取。
- * - 只有 hasResearchAccess(req) 為真（內部授權碼）時才會被呼叫；一般 Demo 存取碼拿不到。
+ * - 只在 COUNSELLOR_DATASET=bcacc_research、且請求已通過 Demo 存取碼驗證後才會被呼叫。
  * - 轉換規則沿用 research/bcacc/adapter.ts（原文專長逐字對應；不推定費率、保險、接案、中英夾雜）。
  */
 import { existsSync, readFileSync } from 'node:fs'

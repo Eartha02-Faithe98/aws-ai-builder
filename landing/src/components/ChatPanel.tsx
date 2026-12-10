@@ -176,7 +176,7 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
           : 'ai'
   const demoReplies = mode === 'demo'
   const needCode = !isMockMode && health?.access_ok === false
-  /** 內部授權碼 → BCACC 研究資料（由伺服器判斷；前端只顯示對應的說明） */
+  /** 伺服器設定為 BCACC 名錄模式時，同意文字與卡片顯示對應說明 */
   const research = health?.dataset === 'bcacc_research'
 
   const start = () => {

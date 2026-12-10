@@ -1,4 +1,4 @@
-// 部署 BCACC 內部展示前：把 repo 外的名錄 JSON 複製到 landing/netlify/private/（已被 .gitignore 排除），
+// 部署 BCACC 名錄媒合前：把 repo 外的名錄 JSON 複製到 landing/netlify/private/（已被 .gitignore 排除），
 // 讓 netlify.toml 的 included_files 只打包進 chat Function。用法：npm run bcacc:stage
 // 來源預設為 repo 上一層的 bcacc-counsellors.json，可用 BCACC_SOURCE 指定。部署完可執行 npm run bcacc:unstage 刪除。
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'

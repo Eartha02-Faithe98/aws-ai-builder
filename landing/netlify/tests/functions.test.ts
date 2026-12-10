@@ -55,7 +55,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 }) as typeof fetch
 
 function setEnv(vars: Record<string, string | undefined>) {
-  for (const k of ['GEMINI_API_KEY', 'MOCK_LLM', 'DEMO_ACCESS_CODE', 'RATE_LIMIT_PER_MIN', 'GEMINI_MODEL', 'COUNSELLOR_DATASET', 'INTERNAL_ACCESS_CODE', 'BCACC_DATA_PATH'])
+  for (const k of ['GEMINI_API_KEY', 'MOCK_LLM', 'DEMO_ACCESS_CODE', 'RATE_LIMIT_PER_MIN', 'GEMINI_MODEL', 'COUNSELLOR_DATASET', 'BCACC_DATA_PATH'])
     delete process.env[k]
   for (const [k, v] of Object.entries(vars)) if (v !== undefined) process.env[k] = v
 }
@@ -220,9 +220,8 @@ test('API Error：額度用完（402）不重試，回 status=error；503 重試
   assert.equal(((await (await post(req)).json()) as ChatResponse).status, 'error')
 })
 
-/* ───────────── BCACC 內部展示（測試用虛構人物，格式同 BCACC 名錄；真實資料不進 Git） ───────────── */
+/* ───────────── BCACC 名錄模式（測試用虛構人物，格式同 BCACC 名錄；真實資料不進 Git） ───────────── */
 
-const INTERNAL = 'internal-test-code-456'
 const fixtureProfile = (id: string, name: string, areas: string[], langs: string[]) => ({
   id, display_name: name, practice_name: null, directory_designation: 'RCC', rcc_number_listed: null,
   rcc_register_verification: 'not_checked', office_cities: ['Richmond'], listed_languages: langs,
@@ -239,35 +238,16 @@ writeFileSync(FIXTURE, JSON.stringify({ schema_version: '1.0', profiles: [
   fixtureProfile('test-gamma', 'Test Gamma', ['Panic', 'Workplace Concerns'], ['Cantonese', 'English']),
 ] }))
 const researchEnv = (extra: Record<string, string> = {}) =>
-  setEnv({ MOCK_LLM: '1', DEMO_ACCESS_CODE: CODE, INTERNAL_ACCESS_CODE: INTERNAL, COUNSELLOR_DATASET: 'bcacc_research', BCACC_DATA_PATH: FIXTURE, ...extra })
-const finalTurn = (code: string) =>
+  setEnv({ MOCK_LLM: '1', DEMO_ACCESS_CODE: CODE, COUNSELLOR_DATASET: 'bcacc_research', BCACC_DATA_PATH: FIXTURE, ...extra })
+const finalTurn = (code: string | null) =>
   post({ message: '我不知道保險有多少。', history: [], turn: 2,
-    extracted: { language: '中文', pain_points: ['學業壓力', '焦慮情緒'], budget_cad: null, tags: ['pain_academic_study', 'pain_anxiety', 'lang_mandarin'] } }, code)
+    extracted: { language: '中文', pain_points: ['學業壓力', '焦慮情緒'], budget_cad: null, tags: ['pain_academic_study', 'pain_anxiety', 'lang_mandarin'] } }, code as string)
+const leaks = (text: string) => /Test (Alpha|Beta|Gamma)|bcacc\.ca/.test(text)
 
-test('BCACC：一般 Demo 存取碼只拿到虛構諮商師，不會拿到名錄資料', async () => {
+test('BCACC：Demo 存取碼 → 用名錄媒合，附來源連結、原文依據、未確認與研究標記', async () => {
   researchEnv()
-  assert.equal((await getHealth(CODE)).dataset, 'demo')
-  const res = await finalTurn(CODE)
-  const text = await res.text()
-  assert.equal(res.status, 200)
-  assert.ok(!/Test (Alpha|Beta|Gamma)|bcacc\.ca/.test(text), 'Demo 存取碼不可取得名錄資料')
-  const r = JSON.parse(text) as ChatResponse
-  assert.ok(r.matches?.every((m) => m.is_demo && !m.research_only))
-})
-
-test('BCACC：沒有或錯誤的授權碼回 401，不會取得名錄資料', async () => {
-  researchEnv()
-  for (const code of [null, 'wrong', INTERNAL + 'x']) {
-    const res = await finalTurn(code as string)
-    assert.equal(res.status, 401)
-    assert.ok(!/Test (Alpha|Beta|Gamma)/.test(await res.text()))
-  }
-})
-
-test('BCACC：內部授權碼 → 用名錄媒合，附來源連結、未確認與研究標記', async () => {
-  researchEnv()
-  assert.equal((await getHealth(INTERNAL)).dataset, 'bcacc_research')
-  const r = (await (await finalTurn(INTERNAL)).json()) as ChatResponse
+  assert.equal((await getHealth(CODE)).dataset, 'bcacc_research')
+  const r = (await (await finalTurn(CODE)).json()) as ChatResponse
   assert.equal(r.status, 'matched')
   assert.equal(r.match_status, 'match_found')
   // 國語篩選：Test Gamma（只有粵語、英文）不會出現；只有 Anxiety 才算焦慮專長，Stress 不算
@@ -284,23 +264,50 @@ test('BCACC：內部授權碼 → 用名錄媒合，附來源連結、未確認�
   assert.deepEqual(m.specialties, ['焦慮情緒'])
 })
 
-test('BCACC：資料集設定為 demo、或授權碼與 Demo 存取碼相同時，內部碼也拿不到名錄', async () => {
-  researchEnv({ COUNSELLOR_DATASET: 'demo' })
-  assert.equal((await finalTurn(INTERNAL)).status, 401)
-  researchEnv({ INTERNAL_ACCESS_CODE: CODE })
-  const r = (await (await finalTurn(CODE)).json()) as ChatResponse
-  assert.ok(r.matches?.every((m) => m.is_demo && !m.research_only))
+test('BCACC：沒有或錯誤的存取碼回 401，不含任何名錄資料', async () => {
+  researchEnv()
+  for (const code of [null, 'wrong', CODE + 'x']) {
+    const res = await finalTurn(code)
+    assert.equal(res.status, 401)
+    assert.ok(!leaks(await res.text()))
+  }
+  const h = await getHealth(null)
+  assert.equal(h.access_ok, false)
+  assert.ok(!leaks(JSON.stringify(h)))
 })
 
-test('BCACC：名錄檔案讀不到時回 503，不會改用其他資料', async () => {
-  researchEnv({ BCACC_DATA_PATH: join(fixtureDir, 'missing.json') })
-  assert.equal((await finalTurn(INTERNAL)).status, 503)
+test('BCACC：名錄模式沒設定 DEMO_ACCESS_CODE 時一律 503（示範模式也不開放）', async () => {
+  researchEnv({ DEMO_ACCESS_CODE: '' })
+  for (const code of [null, 'anything']) {
+    const res = await finalTurn(code)
+    assert.equal(res.status, 503)
+    assert.ok(!leaks(await res.text()))
+  }
+})
+
+test('BCACC：名錄檔案讀不到或沒設定路徑時回 503，不會改用虛構資料', async () => {
+  for (const path of [join(fixtureDir, 'missing.json'), '']) {
+    researchEnv({ BCACC_DATA_PATH: path })
+    const res = await finalTurn(CODE)
+    assert.equal(res.status, 503)
+    assert.ok(!/示範/.test(await res.text()))
+  }
+})
+
+test('BCACC：資料集為 demo（本機開發與測試）時只用 6 位虛構諮商師', async () => {
+  researchEnv({ COUNSELLOR_DATASET: 'demo' })
+  assert.equal((await getHealth(CODE)).dataset, 'demo')
+  const res = await finalTurn(CODE)
+  const text = await res.text()
+  assert.ok(!leaks(text))
+  const r = JSON.parse(text) as ChatResponse
+  assert.ok(r.matches?.length && r.matches.every((m) => m.is_demo && !m.research_only))
 })
 
 test('BCACC：AI 模式（回放 Gemini 輸出）也用名錄媒合', async () => {
   researchEnv({ MOCK_LLM: '0', GEMINI_API_KEY: 'fake-key-for-test' })
   queue = [geminiOk(GEMINI_OUTPUTS[2])]
-  const r = (await (await finalTurn(INTERNAL)).json()) as ChatResponse
+  const r = (await (await finalTurn(CODE)).json()) as ChatResponse
   assert.equal(r.nlu_source, 'llm')
   assert.equal(r.status, 'matched')
   assert.ok(r.matches?.length && r.matches.every((m) => m.research_only && m.source_url))
@@ -312,7 +319,7 @@ test('BCACC：BCACC_DATA_PATH 可用相對路徑（雲端 private/…），依 L
   process.env.LAMBDA_TASK_ROOT = fixtureDir
   try {
     researchEnv({ BCACC_DATA_PATH: 'bcacc.json' })
-    const r = (await (await finalTurn(INTERNAL)).json()) as ChatResponse
+    const r = (await (await finalTurn(CODE)).json()) as ChatResponse
     assert.ok(r.matches?.length && r.matches.every((m) => m.research_only))
   } finally {
     if (prev === undefined) delete process.env.LAMBDA_TASK_ROOT
