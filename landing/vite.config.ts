@@ -9,6 +9,8 @@ const backend = process.env.BACKEND_URL ?? 'http://localhost:8000'
 export default defineConfig({
   plugins: [react()],
   server: {
+    // 示範模式的標籤與諮商師資料和後端共用 backend/data（見 src/lib/matching.ts）
+    fs: { allow: ['.', '../backend/data', '../backend/chatbot/crisis_keywords.txt'] },
     proxy: {
       '/api': backend,
       '/health': backend,

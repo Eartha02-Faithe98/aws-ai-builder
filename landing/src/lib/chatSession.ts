@@ -4,7 +4,15 @@
  */
 import { t, type CopyKey } from '../content/i18n'
 import { answersToExtracted } from './answerMapping'
-import { missingFields, type CrisisResource, type Extracted, type Match, type Message, type Status } from './chatApi'
+import {
+  missingFields,
+  type CrisisResource,
+  type Extracted,
+  type Match,
+  type MatchStatus,
+  type Message,
+  type Status,
+} from './chatApi'
 
 export interface Bubble {
   role: 'user' | 'assistant'
@@ -30,6 +38,12 @@ export interface ChatState {
   failed: string | null
   pending: boolean
   draft: string
+  /** 使用者已勾選同意（AI 不是諮商師、外部 AI 資料傳輸）。只在記憶體。 */
+  consented: boolean
+  /** Demo 分析面板：最近一輪的意圖、配對狀態、分析來源。 */
+  intent: string | null
+  matchStatus: MatchStatus | null
+  nluSource: 'llm' | 'mock' | null
 }
 
 let seq = 0
@@ -57,6 +71,10 @@ export function newChat(answers: (CopyKey | null)[]): ChatState {
     failed: null,
     pending: false,
     draft: '',
+    consented: false,
+    intent: null,
+    matchStatus: null,
+    nluSource: null,
   }
 }
 

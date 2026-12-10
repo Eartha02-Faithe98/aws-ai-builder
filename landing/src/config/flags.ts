@@ -12,6 +12,7 @@ export type FlagName =
   | 'show_about_story'
   | 'show_review_notes'
   | 'show_ai_chat'
+  | 'show_ai_analysis'
 
 const defaults: Record<FlagName, boolean> = {
   show_events: true,
@@ -23,6 +24,8 @@ const defaults: Record<FlagName, boolean> = {
   show_review_notes: true,
   // 問卷後的 AI 對話（B 方案）。關閉 = 回到純問卷示範。
   show_ai_chat: true,
+  // AI 對話裡的「AI 分析（Demo）」面板：意圖、標籤、欄位、配對狀態。正式上線前改為 false。
+  show_ai_analysis: true,
 }
 
 const envMap: Record<FlagName, string | undefined> = {
@@ -31,6 +34,7 @@ const envMap: Record<FlagName, string | undefined> = {
   show_about_story: import.meta.env.VITE_SHOW_ABOUT_STORY,
   show_review_notes: import.meta.env.VITE_SHOW_REVIEW_NOTES,
   show_ai_chat: import.meta.env.VITE_SHOW_AI_CHAT,
+  show_ai_analysis: import.meta.env.VITE_SHOW_AI_ANALYSIS,
 }
 
 const isFlag = (name: string): name is FlagName => name in defaults

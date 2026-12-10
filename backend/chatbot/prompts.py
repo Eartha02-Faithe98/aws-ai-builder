@@ -9,6 +9,9 @@ import json
 
 from .guardrail import conversation_is_english
 from .schema import LANGUAGES, MAX_TURNS, PAIN_POINTS, ChatRequest
+from .tags import TAGS
+
+TAG_GUIDE = "；".join(f"{code}={t['label']}" for code, t in TAGS.items())
 
 # ---------------------------------------------------------------------------
 # 1. 對話引導＋萃取
@@ -41,7 +44,10 @@ STEP_SYSTEM = f"""你是一個華人雙語心理諮商媒合平台的對話引�
 - 已知欄位（見下方目前狀態）若使用者沒有更正，照原值填回。
 - 使用者說的是「每次」可負擔金額時，乘以 10 估算為年度總額；說「沒有保險、完全自費」但沒給數字時，budget_cad=-1 並追問大概預算。
 - budget_declined：使用者表示不知道、不確定、不想提供預算時填 true（budget_cad=-1），系統會直接媒合，不要再追問預算；其他情況填 false。
-- 困擾對不上任何選項時用「其他」。
+- 困擾對不上任何選項時用「其他」。作業、考試、課業、論文 = 學業壓力。
+- tags：標出「這一句」表達的所有標籤（只從清單選）：{TAG_GUIDE}。
+  例：「作業寫不完讓我很焦慮」= pain_academic_study、pain_anxiety；「我希望用國語，有時候會中英夾雜」= lang_mandarin、lang_bilingual_codeswitch；
+  「我不知道保險有多少」= cov_unsure（同時 budget_declined=true）。沒有就給空陣列。
 - reply：給使用者看的下一句話，只追問「本輪結束後仍缺」的欄位；使用者這句話已經回答的欄位不要再問。若三個欄位都已齊全，reply 只需一句簡短感謝（系統會改用固定收尾句）。
 """
 
@@ -75,10 +81,11 @@ STEP_SCHEMA = {
         },
         "budget_cad": {"type": "number", "description": "年度總額（CAD），未知填 -1"},
         "budget_declined": {"type": "boolean"},
+        "tags": {"type": "array", "items": {"type": "string", "enum": list(TAGS)}},
         "risk_level": {"type": "string", "enum": ["none", "low", "high"]},
         "reply": {"type": "string"},
     },
-    "required": ["language", "pain_points", "budget_cad", "budget_declined", "risk_level", "reply"],
+    "required": ["language", "pain_points", "budget_cad", "budget_declined", "tags", "risk_level", "reply"],
     "additionalProperties": False,
 }
 

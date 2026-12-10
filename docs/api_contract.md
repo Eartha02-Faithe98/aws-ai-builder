@@ -1,4 +1,12 @@
-# API 契約 v1.1（AI 需求萃取與諮商師媒合引擎）
+# API 契約 v1.2（AI 需求萃取與諮商師媒合引擎）
+
+> **v1.2 變更（Chatbot MVP 整合，向下相容，只有新增欄位）**
+> - `pain_points` 新增「學業壓力」。
+> - `Extracted.tags: string[]`：偵測到的標籤，字典在 `backend/data/tags.json`（例：`pain_anxiety`、`lang_mandarin`、`lang_bilingual_codeswitch`、`cov_unsure`）。前端每輪原封不動帶回。
+> - `ChatResponse` 新增 `intent`（本輪意圖）、`match_status`（`match_found`／`alternatives_available`／`no_match`）、`nlu_source`（`llm`／`mock`）。
+> - `matched` 時 `matches` 由 `backend/matching.py` 規則媒合填入（虛構示範資料 `backend/data/demo_counsellors.json`）；`no_match` 時為 `[]`。
+> - `Match.rate_per_session`、`free_intake` 可為 `null`（沒有已確認資料）；新增 `is_demo`、`code_switch`。`score` 只用於排序，不顯示。
+> - `cov_unsure`（保險不確定）不擋媒合。
 
 > 前端、後端、chatbot **三方唯一共同依據**。欄位名稱凍結後不再改；真的要改請在群組提出，三方確認後把版本號 +0.1，並同步更新 `docs/examples/` 與 `backend/chatbot/schema.py`。
 >

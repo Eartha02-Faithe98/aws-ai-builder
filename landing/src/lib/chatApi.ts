@@ -1,28 +1,33 @@
 /**
- * Chatbot API（對應 docs/api_contract.md v1.1；後端 backend/main.py）
+ * Chatbot API（對應 docs/api_contract.md v1.2；後端 backend/main.py）
  *
  * 連線方式：
  * - 開發（npm run dev）：呼叫同網域的 /api/chat，由 vite.config.ts 轉給本機後端 :8000。
  * - 正式建置：設定 VITE_API_URL（例如 https://xxx.onrender.com）才會連線；
- *   沒設定時使用下方的示範回應，靜態網站（Netlify）也能操作完整流程。
+ *   沒設定時使用下方的示範回應（關鍵字標籤＋真的跑 lib/matching.ts 媒合），靜態網站（Netlify）也能操作完整流程。
  * - 任何環境設定 VITE_CHAT_MOCK=1 都會強制使用示範回應。
  */
 import { t } from '../content/i18n'
+import { applyTags, coverageUnsure, match, mergeTags, tagText } from './matching'
+import crisisKeywords from '../../../backend/chatbot/crisis_keywords.txt?raw'
 
 export type Role = 'user' | 'assistant'
 export type Status = 'collecting' | 'crisis_alert' | 'matched' | 'error'
 export type FieldName = 'language' | 'pain_points' | 'budget_cad'
+export type MatchStatus = 'match_found' | 'alternatives_available' | 'no_match'
 
 export interface Message {
   role: Role
   content: string
 }
 
-/** 標籤值暫定（契約 v1.1），分類改版時與 backend/chatbot/schema.py 一起更新。 */
+/** 標籤值暫定（契約 v1.2），分類改版時與 backend/chatbot/schema.py 一起更新。 */
 export interface Extracted {
   language: string | null
   pain_points: string[]
   budget_cad: number | null
+  /** 偵測到的標籤（backend/data/tags.json），例如 pain_anxiety、lang_mandarin、cov_unsure */
+  tags: string[]
 }
 
 export interface ChatRequest {
@@ -45,11 +50,13 @@ export interface Match {
   credential: string
   languages: string[]
   specialties: string[]
-  rate_per_session: number
+  rate_per_session: number | null
   currency: string
-  free_intake: boolean
+  free_intake: boolean | null
   location: string
   bio: string
+  is_demo?: boolean
+  code_switch?: boolean
   score: number
   match_reasons: string[]
   why_she_gets_you: string
@@ -63,6 +70,9 @@ export interface ChatResponse {
   missing_fields: FieldName[]
   crisis: { level: 'high'; resources: CrisisResource[] } | null
   matches: Match[] | null
+  intent?: string | null
+  match_status?: MatchStatus | null
+  nlu_source?: 'llm' | 'mock' | null
 }
 
 export const MAX_MESSAGE_LENGTH = 500
@@ -77,7 +87,7 @@ const apiBase: string | null = env.VITE_API_URL
     : null
 export const isMockMode = env.VITE_CHAT_MOCK === '1' || apiBase === null
 
-export const emptyExtracted = (): Extracted => ({ language: null, pain_points: [], budget_cad: null })
+export const emptyExtracted = (): Extracted => ({ language: null, pain_points: [], budget_cad: null, tags: [] })
 
 export function missingFields(e: Extracted): FieldName[] {
   const missing: FieldName[] = []
@@ -114,25 +124,47 @@ export async function sendChat(req: ChatRequest): Promise<ChatResponse> {
   }
 }
 
-/** 喚醒後端（Render 免費方案閒置會休眠）。失敗不影響使用。 */
-export function warmUp() {
-  if (isMockMode) return
-  fetch(`${apiBase}/health`).catch(() => {})
+/** 喚醒後端並回傳後端是否為示範模式（MOCK_LLM=1）。失敗不影響使用。 */
+export async function warmUp(): Promise<{ mock: boolean } | null> {
+  if (isMockMode) return null
+  try {
+    const res = await fetch(`${apiBase}/health`)
+    return res.ok ? ((await res.json()) as { mock: boolean }) : null
+  } catch {
+    return null
+  }
 }
 
 /* ───────────── 示範回應（不連線、不呼叫 AI） ───────────── */
 
-const CRISIS_PATTERN = /自殺|不想活|想死|活不下去|結束生命|suicide|kill myself|end my life/i
+/** 和後端第一層護欄用同一份關鍵字（backend/chatbot/crisis_keywords.txt）。 */
+const CRISIS_WORDS = crisisKeywords
+  .split(/\r?\n/)
+  .map((w) => w.trim())
+  .filter((w) => w && !w.startsWith('#'))
+const escapeRe = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const CRISIS_PATTERN = new RegExp(CRISIS_WORDS.map(escapeRe).join('|'), 'i')
 
 const crisisResources = (): CrisisResource[] => [
   { name: t('chat.res988.name'), contact: t('chat.res988.contact'), hours: '24/7', note: t('chat.res988.note') },
   { name: t('chat.res911.name'), contact: '911', hours: '24/7', note: t('chat.res911.note') },
 ]
 
+const MAX_TURNS = 4
+
+function intentOf(tags: string[]): string {
+  const groups = new Set(tags.map((x) => x.split('_')[0]))
+  if (groups.has('pain')) return 'share_concern'
+  if (groups.has('lang')) return 'language_preference'
+  if (groups.has('cov')) return 'coverage_info'
+  return 'other'
+}
+
+/** 和後端 MOCK_LLM=1 同樣的流程：關鍵字標籤 → 補欄位 → 缺什麼問什麼 → 媒合。 */
 async function mockChat(req: ChatRequest): Promise<ChatResponse> {
   await new Promise((r) => window.setTimeout(r, 700))
   const turn = req.turn + 1
-  const base = { turn, matches: null, crisis: null }
+  const base = { turn, matches: null, crisis: null, nlu_source: 'mock' as const }
 
   if (CRISIS_PATTERN.test(req.message)) {
     return {
@@ -142,19 +174,32 @@ async function mockChat(req: ChatRequest): Promise<ChatResponse> {
       extracted: req.extracted,
       missing_fields: missingFields(req.extracted),
       crisis: { level: 'high', resources: crisisResources() },
+      intent: 'crisis_support',
     }
   }
 
-  // 示範：假裝每輪補上一個缺漏欄位，第 2 輪後進入配對
-  const extracted = { ...req.extracted, pain_points: [...req.extracted.pain_points] }
-  const [filled] = missingFields(extracted)
-  if (filled === 'language') extracted.language = '都可以'
-  if (filled === 'pain_points') extracted.pain_points = ['其他']
-  if (filled === 'budget_cad') extracted.budget_cad = 0
-  const missing = missingFields(extracted)
-
-  if (missing.length && turn < 2) {
-    return { ...base, status: 'collecting', reply: t(`chat.ask.${missing[0]}`), extracted, missing_fields: missing }
+  let turnTags = tagText(req.message)
+  const onlyBudgetLeft = missingFields(req.extracted).join() === 'budget_cad'
+  if (onlyBudgetLeft && /不知道|不確定|不想講|不想說|not sure|don't know|rather not/i.test(req.message)) {
+    turnTags = mergeTags(turnTags, ['cov_unsure'])
   }
-  return { ...base, status: 'matched', reply: t('chat.mock.matched'), extracted, missing_fields: [] }
+  const extracted = applyTags(req.extracted, turnTags)
+  const missing = missingFields(extracted)
+  const intent = intentOf(turnTags)
+  const ready = !missing.length || (missing.join() === 'budget_cad' && coverageUnsure(extracted))
+
+  if (!ready && turn < MAX_TURNS) {
+    return { ...base, status: 'collecting', reply: t(`chat.ask.${missing[0]}`), extracted, missing_fields: missing, intent }
+  }
+  const { status, matches } = match(extracted)
+  return {
+    ...base,
+    status: 'matched',
+    reply: t(status === 'no_match' ? 'chat.noMatchReply' : 'chat.mock.matched'),
+    extracted,
+    missing_fields: missing,
+    intent,
+    match_status: status,
+    matches,
+  }
 }

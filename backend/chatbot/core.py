@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 import os
 
-from . import guardrail
+from . import guardrail, tags as tagging
 from .schema import MAX_TURNS, ChatRequest, ChatResponse, Extracted
 
 log = logging.getLogger("chatbot")
@@ -32,7 +32,20 @@ def _merge(old: Extracted, new: Extracted) -> Extracted:
         language=new.language or old.language,
         pain_points=pains,
         budget_cad=new.budget_cad if new.budget_cad is not None else old.budget_cad,
+        tags=old.tags,
     )
+
+
+def turn_intent(turn_tags: list[str]) -> str:
+    """本輪意圖（規則判斷，Demo 分析面板用）。"""
+    groups = {tagging.group(t) for t in turn_tags}
+    if "pain" in groups:
+        return "share_concern"
+    if "lang" in groups:
+        return "language_preference"
+    if "cov" in groups:
+        return "coverage_info"
+    return "other"
 
 
 def reply_in_english(req: ChatRequest) -> bool:
@@ -49,9 +62,10 @@ def chat_turn(req: ChatRequest) -> ChatResponse:
             return ChatResponse(
                 status="crisis_alert", reply=guardrail.crisis_reply(english), turn=turn,
                 extracted=req.extracted, missing_fields=req.extracted.missing_fields(),
-                crisis=guardrail.build_crisis(),
+                crisis=guardrail.build_crisis(), intent="crisis_support",
             )
 
+        source = "mock" if is_mock() else "llm"
         if is_mock():
             from .mock import mock_step
             delta, reply, risk, declined = mock_step(req.message)
@@ -59,26 +73,36 @@ def chat_turn(req: ChatRequest) -> ChatResponse:
             from .llm import llm_step
             delta, reply, risk, declined = llm_step(req)
 
-        extracted = _merge(req.extracted, delta)
+        # 標籤：AI（或示範規則）標的 + 關鍵字補標；使用者說不知道預算 = 保險不確定
+        turn_tags = tagging.merge_tags(delta.tags, tagging.tag_text(req.message))
+        # 示範規則的「不知道」很寬鬆，只在只剩預算沒問時才算；AI 模式由模型判斷
+        if declined and delta.budget_cad is None and (
+                source == "llm" or req.extracted.missing_fields() == ["budget_cad"]):
+            turn_tags = tagging.merge_tags(turn_tags, ["cov_unsure"])
+        extracted = tagging.apply_tags(_merge(req.extracted, delta), turn_tags)
         missing = extracted.missing_fields()
+        intent = turn_intent(turn_tags)
 
         # 第二層護欄：LLM 判斷高風險
         if risk == "high":
             return ChatResponse(
                 status="crisis_alert", reply=guardrail.crisis_reply(english), turn=turn,
                 extracted=extracted, missing_fields=missing, crisis=guardrail.build_crisis(),
+                intent="crisis_support", nlu_source=source,
             )
 
-        # 使用者明說不知道／不想給預算 → 預算不再是必填，直接媒合
-        ready = not missing or (declined and missing == ["budget_cad"])
+        # 使用者明說不知道／不想給預算（cov_unsure）→ 預算不再是必填，直接媒合
+        ready = not missing or (missing == ["budget_cad"] and (declined or tagging.coverage_unsure(extracted)))
         if ready or turn >= MAX_TURNS:
             # 收尾句用固定模板（LLM 在這裡偶爾會多問一句），語言跟整段對話一致
             done = MATCHED_REPLY_EN if english else MATCHED_REPLY
             return ChatResponse(status="matched", reply=done, turn=turn,
-                                extracted=extracted, missing_fields=missing)
+                                extracted=extracted, missing_fields=missing,
+                                intent=intent, nlu_source=source)
 
         return ChatResponse(status="collecting", reply=reply or QUESTIONS[missing[0]],
-                            turn=turn, extracted=extracted, missing_fields=missing)
+                            turn=turn, extracted=extracted, missing_fields=missing,
+                            intent=intent, nlu_source=source)
 
     except Exception:  # 契約：chat_turn 不丟例外
         log.exception("chat_turn failed")

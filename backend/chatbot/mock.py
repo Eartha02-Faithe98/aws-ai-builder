@@ -7,6 +7,7 @@ from __future__ import annotations
 import re
 
 from .schema import Extracted
+from .tags import tag_text
 
 _LANG_RULES = [  # 順序有意義：先判斷「都可以」
     ("都可以", r"都可以|都行|中英都|中英文都|either|both|whatever"),
@@ -46,7 +47,8 @@ def mock_step(message: str) -> tuple[Extracted, str | None, str, bool]:
     language = next((lang for lang, pat in _LANG_RULES if re.search(pat, lower)), None)
     pains = [p for p, pat in _PAIN_RULES if re.search(pat, lower)][:3]
     return (
-        Extracted(language=language, pain_points=pains, budget_cad=_extract_budget(message)),
+        Extracted(language=language, pain_points=pains, budget_cad=_extract_budget(message),
+                  tags=tag_text(message)),
         None,      # 交給 core 用模板追問
         "none",    # mock 不做第二層風險判斷
         bool(re.search(r"不知道|不確定|不想講|不想說|not sure|don't know|rather not", lower)),

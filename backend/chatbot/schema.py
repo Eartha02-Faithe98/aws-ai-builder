@@ -8,18 +8,19 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
-CONTRACT_VERSION = "1.1"
+CONTRACT_VERSION = "1.2"
 MAX_TURNS = 4
 
 # ---- 標籤字典 ----------------------------------------------------------
 Language = Literal["中文", "英文", "都可以"]  # 使用者偏好；「都可以」= 不過濾語言
-TherapistLanguage = Literal["中文", "英文"]  # 諮商師會的語言
+TherapistLanguage = Literal["中文", "國語", "粵語", "英文"]  # 諮商師會的語言（示範資料細分國語／粵語）
 PainPoint = Literal[
     "跨代衝突", "文化認同", "語言翻譯負擔", "職場壓力",
-    "移民適應", "伴侶關係", "焦慮情緒", "其他",
+    "移民適應", "伴侶關係", "焦慮情緒", "學業壓力", "其他",
 ]
 Status = Literal["collecting", "crisis_alert", "matched", "error"]
 FieldName = Literal["language", "pain_points", "budget_cad"]
+MatchStatus = Literal["match_found", "alternatives_available", "no_match"]
 
 LANGUAGES: tuple[str, ...] = Language.__args__
 PAIN_POINTS: tuple[str, ...] = PainPoint.__args__
@@ -35,6 +36,8 @@ class Extracted(BaseModel):
     language: Optional[Language] = None
     pain_points: list[PainPoint] = Field(default_factory=list, max_length=3)
     budget_cad: Optional[float] = Field(default=None, ge=0)
+    # v1.2：偵測到的標籤（backend/data/tags.json），例如 pain_anxiety、lang_mandarin、cov_unsure
+    tags: list[str] = Field(default_factory=list, max_length=30)
 
     def missing_fields(self) -> list[FieldName]:
         missing: list[FieldName] = []
@@ -74,15 +77,17 @@ class Therapist(BaseModel):
     credential: str
     languages: list[TherapistLanguage]
     specialties: list[PainPoint]
-    rate_per_session: float
+    rate_per_session: Optional[float] = None  # v1.2：沒有已確認費用時為 null
     currency: Literal["CAD"] = "CAD"
-    free_intake: bool
+    free_intake: Optional[bool] = None
     location: str
     bio: str
+    is_demo: bool = False  # v1.2：虛構示範資料
+    code_switch: bool = False  # v1.2：可中英夾雜
 
 
 class Match(Therapist):
-    score: float = Field(ge=0, le=100)
+    score: float = Field(ge=0, le=100)  # 規則分數，只用於排序，不顯示給使用者
     match_reasons: list[str] = Field(default_factory=list)
     why_she_gets_you: str
 
@@ -95,3 +100,7 @@ class ChatResponse(BaseModel):
     missing_fields: list[FieldName]
     crisis: Optional[Crisis] = None
     matches: Optional[list[Match]] = None
+    # v1.2（Demo 分析用）
+    intent: Optional[str] = None  # 本輪意圖，例如 share_concern、language_preference、crisis_support
+    match_status: Optional[MatchStatus] = None
+    nlu_source: Optional[Literal["llm", "mock"]] = None

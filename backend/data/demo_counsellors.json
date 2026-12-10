@@ -1,0 +1,77 @@
+{
+  "_note": "Hackathon Demo 用的虛構諮商師，不是真實人物，資格未經驗證、不可預約。bcacc-counsellors.json 為 research_only（資格、接案、費用未確認），依 matching-design.md 不用於公開推薦。費用沒有已確認資料，一律為 null。",
+  "counsellors": [
+    {
+      "id": "demo-01",
+      "name": "林語安（示範）",
+      "languages": ["國語", "英文"],
+      "code_switch": true,
+      "topics": ["pain_anxiety", "pain_academic_study", "pain_immigration"],
+      "formats": ["視訊", "面談"],
+      "city": "Richmond",
+      "rate_per_session": null,
+      "accepting_new_clients": true,
+      "bio": "虛構示範人物：常陪伴留學生與年輕移民談考試、課業與焦慮。"
+    },
+    {
+      "id": "demo-02",
+      "name": "陳思遠（示範）",
+      "languages": ["國語", "粵語", "英文"],
+      "code_switch": true,
+      "topics": ["pain_intergenerational", "pain_identity", "pain_translation"],
+      "formats": ["視訊", "面談"],
+      "city": "Richmond",
+      "rate_per_session": null,
+      "accepting_new_clients": true,
+      "bio": "虛構示範人物：關注移民家庭的親子溝通與兩種文化之間的拉扯。"
+    },
+    {
+      "id": "demo-03",
+      "name": "黃以晴（示範）",
+      "languages": ["國語", "英文"],
+      "code_switch": false,
+      "topics": ["pain_work", "pain_anxiety", "pain_relationship"],
+      "formats": ["視訊"],
+      "city": "Vancouver",
+      "rate_per_session": null,
+      "accepting_new_clients": true,
+      "bio": "虛構示範人物：關注職場壓力、焦慮與伴侶關係。"
+    },
+    {
+      "id": "demo-04",
+      "name": "何家朗（示範）",
+      "languages": ["粵語", "英文"],
+      "code_switch": true,
+      "topics": ["pain_intergenerational", "pain_relationship", "pain_immigration"],
+      "formats": ["視訊", "面談"],
+      "city": "Burnaby",
+      "rate_per_session": null,
+      "accepting_new_clients": true,
+      "bio": "虛構示範人物：以粵語和英語陪伴家庭與伴侶。"
+    },
+    {
+      "id": "demo-05",
+      "name": "Morgan Lee（Demo）",
+      "languages": ["英文"],
+      "code_switch": false,
+      "topics": ["pain_academic_study", "pain_identity", "pain_anxiety"],
+      "formats": ["視訊"],
+      "city": "Vancouver",
+      "rate_per_session": null,
+      "accepting_new_clients": true,
+      "bio": "Fictional demo profile: works with students on identity, study stress and anxiety."
+    },
+    {
+      "id": "demo-06",
+      "name": "周子寧（示範）",
+      "languages": ["國語"],
+      "code_switch": false,
+      "topics": ["pain_academic_study", "pain_intergenerational", "pain_immigration"],
+      "formats": ["面談"],
+      "city": "Richmond",
+      "rate_per_session": null,
+      "accepting_new_clients": true,
+      "bio": "虛構示範人物：關注青少年課業壓力與移民家庭適應。"
+    }
+  ]
+}

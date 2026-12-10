@@ -1,0 +1,102 @@
+{
+  "_note": "標籤字典（MVP）：後端 backend/chatbot/tags.py 與前端 landing/src/lib/matching.ts 共用。patterns 是不分大小寫的正規表示式，只在示範模式（MOCK）或 AI 漏標時補標。field 對應聊天的三個核心欄位。",
+  "tags": {
+    "pain_anxiety": {
+      "label": "焦慮情緒",
+      "field": "pain_points",
+      "value": "焦慮情緒",
+      "patterns": ["焦慮", "焦虑", "緊張", "不安", "睡不著", "失眠", "恐慌", "anxious", "anxiety", "panic"]
+    },
+    "pain_academic_study": {
+      "label": "學業壓力",
+      "field": "pain_points",
+      "value": "學業壓力",
+      "patterns": ["作業", "功課", "考試", "學業", "课业", "課業", "成績", "論文", "上課", "學校", "homework", "\\bexams?\\b", "assignments?", "\\bschool\\b", "\\bstudy\\b"]
+    },
+    "pain_intergenerational": {
+      "label": "跨代衝突",
+      "field": "pain_points",
+      "value": "跨代衝突",
+      "patterns": ["爸", "媽", "父母", "家人", "長輩", "孩子", "小孩", "兒子", "女兒", "親子", "\\bparents?\\b"]
+    },
+    "pain_immigration": {
+      "label": "移民適應",
+      "field": "pain_points",
+      "value": "移民適應",
+      "patterns": ["移民", "剛來", "搬來", "適應", "新環境", "immigra", "newcomer"]
+    },
+    "pain_work": {
+      "label": "職場壓力",
+      "field": "pain_points",
+      "value": "職場壓力",
+      "patterns": ["工作", "上班", "老闆", "同事", "職場", "\\bjob\\b", "\\bwork\\b", "\\bboss\\b"]
+    },
+    "pain_identity": {
+      "label": "文化認同",
+      "field": "pain_points",
+      "value": "文化認同",
+      "patterns": ["文化", "認同", "身分", "身份", "identity"]
+    },
+    "pain_translation": {
+      "label": "語言翻譯負擔",
+      "field": "pain_points",
+      "value": "語言翻譯負擔",
+      "patterns": ["翻譯", "幫爸媽講", "幫父母講", "translat"]
+    },
+    "pain_relationship": {
+      "label": "伴侶關係",
+      "field": "pain_points",
+      "value": "伴侶關係",
+      "patterns": ["伴侶", "另一半", "老公", "老婆", "男友", "女友", "男朋友", "女朋友", "\\bpartner\\b"]
+    },
+    "lang_mandarin": {
+      "label": "國語",
+      "field": "language",
+      "value": "中文",
+      "patterns": ["國語", "国语", "普通話", "普通话", "華語", "mandarin"]
+    },
+    "lang_cantonese": {
+      "label": "粵語",
+      "field": "language",
+      "value": "中文",
+      "patterns": ["粵語", "粤语", "廣東話", "广东话", "cantonese"]
+    },
+    "lang_english": {
+      "label": "英文",
+      "field": "language",
+      "value": "英文",
+      "patterns": ["英文", "英語", "\\benglish\\b"]
+    },
+    "lang_bilingual_codeswitch": {
+      "label": "中英夾雜",
+      "field": "language",
+      "value": "都可以",
+      "patterns": ["中英夾雜", "中英夹杂", "中英混", "中英交替", "夾雜英文", "code[- ]?switch", "mix(ed)? (of )?chinese and english"]
+    },
+    "lang_any": {
+      "label": "語言都可以",
+      "field": "language",
+      "value": "都可以",
+      "patterns": ["語言都可以", "都可以溝通", "中英都可以", "中英文都可以", "either language", "any language"]
+    },
+    "cov_employer": {
+      "label": "有雇主／延伸醫療保險",
+      "field": "budget_cad",
+      "patterns": ["雇主保險", "公司.{0,4}保險", "延伸醫療", "extended health", "group benefits"]
+    },
+    "cov_self_pay": {
+      "label": "沒有保險，自費",
+      "field": "budget_cad",
+      "patterns": ["自費", "沒有保險", "沒保險", "self[- ]?pay", "no insurance"]
+    },
+    "cov_unsure": {
+      "label": "保險額度不確定",
+      "field": "budget_cad",
+      "patterns": [
+        "(不知道|不確定|不清楚|不太確定|搞不清楚).{0,8}(保險|額度|預算|費用|多少)",
+        "(保險|額度|預算|費用).{0,8}(不知道|不確定|不清楚|不太確定)",
+        "(not sure|don't know|no idea).{0,20}(insurance|coverage|budget|benefits)"
+      ]
+    }
+  }
+}

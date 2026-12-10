@@ -171,10 +171,12 @@ def parse_step(raw: dict) -> tuple[Extracted, str | None, str, bool]:
     if risk not in ("none", "low", "high"):
         raise ValueError(f"bad risk_level {risk!r}")
     reply = str(raw["reply"]).strip() or None
+    from .tags import known
     extracted = Extracted(
         language=None if lang == "unknown" else lang,
         pain_points=pains,
         budget_cad=budget if budget >= 0 else None,
+        tags=known(list(raw.get("tags", []))),
     )
     return extracted, reply, risk, bool(raw.get("budget_declined", False))
 
