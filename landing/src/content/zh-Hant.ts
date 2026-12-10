@@ -172,7 +172,7 @@ export const zhHant = {
   'chat.title': '跟 AI 聊聊',
   'chat.back': '上一頁',
   'chat.disclaimer':
-    'AI 對話示範：你輸入的文字會傳到我們的伺服器，交給 AI 服務（Google Gemini）產生回覆，我們不會儲存對話內容。AI 不是諮商師，不提供診斷。請不要輸入姓名、電話等可以辨識你身分的資料。',
+    'AI 對話示範：你輸入的文字會經過新頁的伺服器，傳送至第三方 AI 服務 Google Gemini 產生回覆，並依 Google Gemini API 的服務條款處理；新頁平台不主動保存對話內容。AI 不是諮商師，不提供診斷。請勿輸入姓名、聯絡方式、病史等個人敏感資訊。',
   'chat.mockNotice': '目前沒有連線 AI 服務，以下是示範回覆。',
   'chat.opener': '謝謝你剛才的回答，我已經記下來了。',
   'chat.ask.pain_points': '想先聽聽你最近最困擾的是什麼？例如家人之間的溝通、搬來後的適應、工作壓力，用你自己的話說就好。',
@@ -211,9 +211,9 @@ export const zhHant = {
   'chat.card.reasons': '推薦理由',
   'chat.consent.title': '開始之前，請先確認',
   'chat.consent.body':
-    'AI 不是心理諮商師，不提供診斷或治療。你輸入的文字會經過我們的伺服器，傳給外部 AI 服務（Google Gemini，忙碌時改用 Groq）產生回覆；我們不儲存對話內容。示範期間請只使用虛構情境，不要輸入真實姓名、聯絡方式或自己真實的心理健康狀況。',
+    'AI 不是心理諮商師，不提供診斷或治療。你輸入的文字會經過新頁的伺服器，傳送至第三方 AI 服務 Google Gemini 產生回覆，並依 Google Gemini API 的服務條款處理；新頁平台不主動保存對話內容。目前推薦的諮商師皆為虛構的示範資料。示範期間請只使用虛構情境，勿輸入姓名、聯絡方式、病史或自己真實的心理健康狀況等個人敏感資訊。',
   'chat.consent.bodyMock':
-    'AI 不是心理諮商師，不提供診斷或治療。目前是示範模式，回覆由預先寫好的規則產生，對話不會傳給任何 AI 服務。示範期間請只使用虛構情境，不要輸入真實姓名、聯絡方式或自己真實的心理健康狀況。',
+    'AI 不是心理諮商師，不提供診斷或治療。目前是示範模式，回覆由預先寫好的規則產生，對話不會傳送至任何 AI 服務。目前推薦的諮商師皆為虛構的示範資料。示範期間請只使用虛構情境，勿輸入姓名、聯絡方式、病史或自己真實的心理健康狀況等個人敏感資訊。',
   'chat.consent.agree': '我了解 AI 不是諮商師，也了解上面的資料傳送方式，同意開始示範對話。',
   'chat.consent.start': '同意並開始',
   'chat.mode.checking': '確認中',
@@ -221,7 +221,7 @@ export const zhHant = {
   'chat.mode.demo': 'Demo Mode',
   'chat.mode.demo.desc': '規則式模擬回覆，未呼叫 AI',
   'chat.mode.ai': 'AI Connected',
-  'chat.mode.ai.desc': 'Gemini 或 Groq 即時對話',
+  'chat.mode.ai.desc': 'Google Gemini 即時對話',
   'chat.mode.error': 'API Error',
   'chat.mode.error.desc': 'AI 服務暫時無法連線，請稍後再試',
   'chat.fab': '問問 AI 助手',
@@ -263,7 +263,7 @@ export const zhHant = {
   'chat.matchStatus.match_found': '找到符合的人選（match_found）',
   'chat.matchStatus.alternatives_available': '只有替代人選（alternatives_available）',
   'chat.matchStatus.no_match': '沒有符合的人選（no_match）',
-  'chat.source.llm': 'AI 模型（Gemini／Groq）；標「規則」的標籤是關鍵字補標',
+  'chat.source.llm': 'Google Gemini；標「規則」的標籤是關鍵字補標',
   'chat.source.mock': '示範模式：關鍵字規則（未呼叫 AI）',
   'chat.source.none': '—',
   'chat.perSession': '每次',
@@ -276,9 +276,9 @@ export const zhHant = {
   'footer.tagline': '在這裡，話說一半，就被懂。',
   'footer.emergency':
     '如果你或身邊的人有立即的危險，請撥打 911。需要情緒支持，可撥打或傳訊 9-8-8（加拿大自殺危機求助專線）。',
-  // TODO（待 PM 確認文案）：AI 助手會把輸入的文字送到伺服器與 AI 服務，原句「不會收集或傳送任何個人資料」已不適用
+  // PM 已確認（D-02）：同一份文案用在 AI 模式與純示範（Mock）部署，所以兩種情況都說明
   'footer.demo':
-    '本網站為 AWS AI Builder Hackathon 示範版本，不是正式的心理健康服務。問卷不會收集或傳送個人資料；AI 助手會將你輸入的文字傳送至 AI 服務（Google Gemini）產生回覆，對話不會被儲存，請勿輸入真實個人資料。',
+    '本網站為 AWS AI Builder Hackathon 示範版本，不是正式的心理健康服務；推薦的諮商師皆為虛構的示範資料。問卷不會收集或傳送個人資料。AI 助手連線時，你輸入的文字會傳送至第三方 AI 服務 Google Gemini 產生回覆，並依 Google Gemini API 的服務條款處理；示範模式則不會傳送至任何 AI 服務。新頁平台不主動保存對話內容，請勿輸入個人敏感資訊。',
   'footer.copyright': '© 2026 新頁 NewPage Health',
 } as const
 
