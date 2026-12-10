@@ -67,23 +67,36 @@ export const coverageUnsure = (e: Extracted) => e.budget_cad === null && e.tags.
 
 /* ───────────── 媒合（規則說明見 backend/matching.py） ───────────── */
 
-interface Counsellor {
+/** 媒合用的諮商師格式。示範資料直接是這個格式；其他資料集（例如內部研究用的名錄）先經 adapter 轉換。 */
+export interface Counsellor {
   id: string
   name: string
+  /** 國語／粵語／英文 */
   languages: string[]
+  /** 可中英夾雜；資料沒寫就是 false（不推定） */
   code_switch: boolean
+  /** 有依據的困擾標籤（pain_*） */
   topics: string[]
   formats: string[]
   city: string
   rate_per_session: number | null
   accepting_new_clients: boolean | null
   bio: string
+  /** 卡片上的資格說明；沒給時用示範資料的說明 */
+  credential?: string
+  /** 沒給時視為示範資料 */
+  is_demo?: boolean
 }
 
-const COUNSELLORS = counsellorData.counsellors as Counsellor[]
+/** 6 位虛構示範諮商師（公開 Demo 只用這份）。 */
+export const DEMO_COUNSELLORS = counsellorData.counsellors as Counsellor[]
 const LANG_REQUIRED: Record<string, string> = { lang_mandarin: '國語', lang_cantonese: '粵語', lang_english: '英文' }
 
-export function match(e: Extracted, limit = 3): { status: MatchStatus; matches: Match[] } {
+export function match(
+  e: Extracted,
+  limit = 3,
+  counsellors: Counsellor[] = DEMO_COUNSELLORS,
+): { status: MatchStatus; matches: Match[] } {
   let required = e.tags.flatMap((t) => (LANG_REQUIRED[t] ? [LANG_REQUIRED[t]] : []))
   let anyChinese = false
   if (!required.length && !e.tags.includes('lang_any')) {
@@ -93,7 +106,7 @@ export function match(e: Extracted, limit = 3): { status: MatchStatus; matches: 
   const pains = e.tags.filter((t) => t.startsWith('pain_'))
   const wantsMix = e.tags.includes('lang_bilingual_codeswitch')
 
-  const scored = COUNSELLORS.filter(
+  const scored = counsellors.filter(
     (c) =>
       c.accepting_new_clients !== false &&
       required.every((l) => c.languages.includes(l)) &&
@@ -121,7 +134,7 @@ export function match(e: Extracted, limit = 3): { status: MatchStatus; matches: 
     return {
       id: c.id,
       name: c.name,
-      credential: '示範資料（虛構人物，資格未經驗證）',
+      credential: c.credential ?? '示範資料（虛構人物，資格未經驗證）',
       languages: c.languages,
       specialties: c.topics.map((t) => TAGS[t].value ?? tagLabel(t)),
       rate_per_session: c.rate_per_session,
@@ -129,7 +142,7 @@ export function match(e: Extracted, limit = 3): { status: MatchStatus; matches: 
       free_intake: null,
       location: `${c.city}（${c.formats.join('／')}）`,
       bio: c.bio,
-      is_demo: true,
+      is_demo: c.is_demo ?? true,
       code_switch: c.code_switch,
       score,
       match_reasons: reasons,

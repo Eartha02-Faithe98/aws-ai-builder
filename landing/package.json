@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:functions": "node scripts/test-functions.mjs"
+    "test:functions": "node scripts/test-functions.mjs",
+    "research:bcacc": "node scripts/research-bcacc.mjs"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.3.1",
