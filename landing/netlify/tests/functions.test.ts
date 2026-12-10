@@ -97,13 +97,13 @@ beforeEach(() => {
 
 test('/health：只回布林值，依設定顯示模式', async () => {
   setEnv({ GEMINI_API_KEY: 'k', DEMO_ACCESS_CODE: CODE })
-  assert.deepEqual(await getHealth(), { status: 'ok', contract: '1.2', mock: false, llm_ready: true, access_ok: true, dataset: 'demo' })
+  assert.deepEqual(await getHealth(), { status: 'ok', contract: '1.2', mock: false, llm_ready: true, access_ok: true, dataset: 'demo', dataset_ready: true })
   assert.equal((await getHealth('wrong')).access_ok, false)
   assert.equal((await getHealth(null)).access_ok, false)
   setEnv({ GEMINI_API_KEY: 'k' }) // 沒設定存取碼 → 真實模式不開放
   assert.equal((await getHealth()).llm_ready, false)
   setEnv({ MOCK_LLM: '1' })
-  assert.deepEqual(await getHealth(null), { status: 'ok', contract: '1.2', mock: true, llm_ready: false, access_ok: true, dataset: 'demo' })
+  assert.deepEqual(await getHealth(null), { status: 'ok', contract: '1.2', mock: true, llm_ready: false, access_ok: true, dataset: 'demo', dataset_ready: true })
   assert.equal(calls.length, 0)
 })
 
@@ -285,9 +285,14 @@ test('BCACC：名錄模式沒設定 DEMO_ACCESS_CODE 時一律 503（示範模�
   }
 })
 
-test('BCACC：名錄檔案讀不到或沒設定路徑時回 503，不會改用虛構資料', async () => {
+test('BCACC：名錄檔案讀不到或沒設定路徑時回 503，不會改用虛構資料；/health 顯示未就緒', async () => {
+  researchEnv()
+  assert.equal((await getHealth(null)).dataset_ready, true)
   for (const path of [join(fixtureDir, 'missing.json'), '']) {
     researchEnv({ BCACC_DATA_PATH: path })
+    const h = await getHealth(null)
+    assert.equal(h.dataset_ready, false)
+    assert.ok(!leaks(JSON.stringify(h)))
     const res = await finalTurn(CODE)
     assert.equal(res.status, 503)
     assert.ok(!/示範/.test(await res.text()))

@@ -251,7 +251,8 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
         setCode('')
         setHealth((h) => (h ? { ...h, access_ok: false } : h))
       }
-      setApiError(true)
+      // 存取碼失效由同意卡片處理，不算服務錯誤
+      setApiError(!denied)
       update(snapshot.id, (c) => ({
         ...c,
         status: 'error',

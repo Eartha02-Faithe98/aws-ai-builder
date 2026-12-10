@@ -164,8 +164,10 @@ export interface Health {
   llm_ready?: boolean
   /** Netlify Functions：Demo 存取碼是否正確（FastAPI 後端沒有這個欄位） */
   access_ok?: boolean
-  /** Netlify Functions：這個存取碼會用哪一份諮商師資料 */
+  /** Netlify Functions：媒合使用哪一份諮商師資料 */
   dataset?: 'demo' | 'bcacc_research'
+  /** Netlify Functions：諮商師資料是否可讀取（只有布林值） */
+  dataset_ready?: boolean
 }
 
 /** 喚醒後端並回傳狀態；連不上時回傳 null。存取碼不對時 llm_ready 視為 false（顯示 API Error）。 */
@@ -174,8 +176,8 @@ export async function warmUp(): Promise<Health | null> {
   try {
     const res = await fetch(`${apiBase}/health`, { headers: apiHeaders() })
     if (!res.ok) return null
-    const health = (await res.json()) as Health
-    return health.access_ok === false ? { ...health, llm_ready: false } : health
+    // 還沒輸入存取碼（access_ok=false）不是服務錯誤：由同意卡片要求輸入，狀態燈只看伺服器是否就緒
+    return (await res.json()) as Health
   } catch {
     return null
   }
