@@ -100,9 +100,9 @@ src/
 | 情境 | 行為 |
 | --- | --- |
 | `npm run dev` | 呼叫 `/api/chat`，由 `vite.config.ts` 轉給本機後端 `http://localhost:8000`（`BACKEND_URL` 可改） |
-| `npm run build` 有設 `VITE_API_URL` | 呼叫該網址（例如 Render 上的後端） |
-| `npm run build` 沒設 `VITE_API_URL` | 使用示範回應，不連線（Netlify 靜態版照樣可操作） |
-| 任何情境設 `VITE_CHAT_MOCK=1` | 強制使用示範回應 |
+| `npm run build` 沒設 `VITE_API_URL` | 呼叫同網域的 `/api/chat`（Netlify Functions，見 docs/Netlify部署.md） |
+| `npm run build` 有設 `VITE_API_URL` | 呼叫該網址的後端 |
+| 任何情境設 `VITE_CHAT_MOCK=1` | 強制使用示範回應，不連線（純靜態 ZIP 部署用這個） |
 
 ## 設計
 

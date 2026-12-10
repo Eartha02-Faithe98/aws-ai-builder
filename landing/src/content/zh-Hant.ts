@@ -272,7 +272,9 @@ export const zhHant = {
   'footer.tagline': '在這裡，話說一半，就被懂。',
   'footer.emergency':
     '如果你或身邊的人有立即的危險，請撥打 911。需要情緒支持，可撥打或傳訊 9-8-8（加拿大自殺危機求助專線）。',
-  'footer.demo': '本網站為 AWS AI Builder Hackathon 示範版本，表單不會收集或傳送任何個人資料。',
+  // TODO（待 PM 確認文案）：AI 助手會把輸入的文字送到伺服器與 AI 服務，原句「不會收集或傳送任何個人資料」已不適用
+  'footer.demo':
+    '本網站為 AWS AI Builder Hackathon 示範版本，不是正式的心理健康服務。問卷不會收集或傳送個人資料；AI 助手會將你輸入的文字傳送至 AI 服務（Google Gemini）產生回覆，對話不會被儲存，請勿輸入真實個人資料。',
   'footer.copyright': '© 2026 新頁 NewPage Health',
 } as const
 

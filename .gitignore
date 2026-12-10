@@ -6,3 +6,6 @@ __pycache__/
 
 # 金鑰：只放在本機 .env（範本見 .env.example）
 .env
+
+# Local Netlify folder
+.netlify

@@ -16,12 +16,12 @@ interface TagDef {
 
 export const TAGS: Record<string, TagDef> = tagsData.tags as Record<string, TagDef>
 const PATTERNS = Object.entries(TAGS).map(([code, t]) => [code, new RegExp(t.patterns.join('|'), 'i')] as const)
-const PAIN_TO_TAG = Object.fromEntries(
+export const PAIN_TO_TAG: Record<string, string> = Object.fromEntries(
   Object.entries(TAGS).flatMap(([code, t]) => (t.field === 'pain_points' && t.value ? [[t.value, code]] : [])),
 )
 
 const group = (code: string) => code.split('_')[0]
-const known = (tags: string[]) => [...new Set(tags)].filter((t) => t in TAGS)
+export const known = (tags: string[]) => [...new Set(tags)].filter((t) => t in TAGS)
 
 export const tagLabel = (code: string) => TAGS[code]?.label ?? code
 

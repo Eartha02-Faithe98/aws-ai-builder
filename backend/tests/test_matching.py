@@ -77,3 +77,11 @@ def test_intent_uses_new_tags_when_ai_repeats_old_ones(monkeypatch):
     r = respond(ChatRequest(message="我希望使用國語，有時候會中英夾雜。", extracted=prev, turn=1))
     assert r.intent == "language_preference" and r.nlu_source == "llm"
     assert "lang_mandarin" in r.tags_ai and not r.tags_rules
+
+
+def test_exported_prompt_is_current():
+    """Netlify Functions 用的 data/step_prompt.json 要和 Python prompt 一致（不一致就重跑 export_prompts.py）。"""
+    import json
+    from export_prompts import CRISIS_OUT, OUT, build, build_crisis
+    for path, data in ((OUT, build()), (CRISIS_OUT, build_crisis())):
+        assert json.loads(path.read_text(encoding="utf-8")) == json.loads(json.dumps(data, ensure_ascii=False))

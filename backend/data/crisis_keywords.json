@@ -1,0 +1,32 @@
+{
+  "_note": "由 backend/export_prompts.py 從 chatbot/crisis_keywords.txt 產生，請勿手動修改。",
+  "keywords": [
+    "自殺",
+    "想死",
+    "不想活",
+    "活不下去",
+    "輕生",
+    "割腕",
+    "結束生命",
+    "了結自己",
+    "跳樓",
+    "傷害自己",
+    "自杀",
+    "结束生命",
+    "伤害自己",
+    "唔想生存",
+    "唔想活",
+    "跳落去",
+    "家暴",
+    "被打",
+    "要殺",
+    "suicide",
+    "kill myself",
+    "end my life",
+    "self harm",
+    "self-harm",
+    "want to die",
+    "hurt myself",
+    "domestic violence"
+  ]
+}
