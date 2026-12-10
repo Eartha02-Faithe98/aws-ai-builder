@@ -20,8 +20,8 @@ const defaults: Record<FlagName, boolean> = {
   show_testimonials: false,
   // 只顯示品牌命名由來；創辦人故事待補，不會被虛構。
   show_about_story: true,
-  // 顯示「待查證／待確認／待補」標記，正式上線前改為 false。
-  show_review_notes: true,
+  // 「待查證／待確認／待補」審閱標記與「審閱模式」提示。正式版關閉；QA 可用 ?flags=show_review_notes 暫時開啟。
+  show_review_notes: false,
   // 首頁右下角「問問 AI 助手」入口（開啟 /chat 獨立頁）。問卷流程不受影響。
   show_ai_chat: true,
   // AI 對話裡的「AI 分析（Demo）」面板：意圖、標籤、欄位、配對狀態。正式上線前改為 false。

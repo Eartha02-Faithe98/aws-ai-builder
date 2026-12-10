@@ -14,10 +14,10 @@ export const zhHant = {
   'hero.h1': '搬來之後，／你有多久沒好好說過一句心裡話了？',
   'hero.h2': '在這裡，話說一半，就被懂。',
   'hero.sub':
-    '新頁 NewPage Health，為華人移民家庭配對真正聽得懂你的雙語諮商師。依你的保險額度安排療程，第一次見面就能開始。',
+    '新頁 NewPage Health，為華人移民家庭配對真正聽得懂你的雙語諮商師。',
   'hero.cta': '花 2 分鐘，找到懂你的人',
   'hero.cta2': '看看怎麼運作 ↓',
-  'hero.micro': '免費初談 30 分鐘・國語／粵語／中英夾雜',
+  'hero.micro': '國語／粵語／中英夾雜',
 
   /* ───────────── 原始文案：S2 四個場景 ───────────── */
   'scenes.section': '四個場景',
@@ -42,9 +42,9 @@ export const zhHant = {
   'scenes.3.index': '場景三',
   'scenes.3.label': '深夜搜尋',
   'scenes.3.title': '打了「Richmond 中文心理諮商」，／跳出一長串名單',
-  'scenes.3.stat': 'Richmond 有 113,065 位華裔居民，占 54.3%',
+  'scenes.3.stat': '',
   'scenes.3.body':
-    '國語、粵語都能談的諮商師，大約有 20 到 35 位，各自開業，各有一頁簡介。你一頁一頁點開，每份看起來都差不多。誰真的聽得懂你？只能先約了再說。',
+    '國語、粵語都能談的諮商師各自開業，各有一頁簡介。你一頁一頁點開，每份看起來都差不多。誰真的聽得懂你？只能先約了再說。',
   'scenes.3.conclusion': '找對人，不該是你一個人的功課。',
 
   'scenes.4.index': '場景四',
@@ -64,26 +64,26 @@ export const zhHant = {
   'how.step1': '花 2 分鐘填問卷。最近困擾你的是什麼、習慣說哪種語言、保險大概怎麼安排。',
   'how.step2':
     '我們幫你配對。看你的處境和成長背景，挑出最適合的雙語諮商師，不用再自己翻名單。',
-  'how.step3': '先聊 30 分鐘，免費。覺得合就繼續，覺得不合也沒關係。',
+  'how.step3': '先聊聊看。覺得合就繼續，覺得不合也沒關係。',
   'how.conclusion': '沒有合適的人，你不需要簽任何東西。',
 
   /* ───────────── 原始文案：S4 先來聽聽（show_events） ───────────── */
   'events.section': '先來聽聽',
   'events.title': '有些話，／先聽別人怎麼說，就比較說得出口',
-  'events.card1.title': '親子講座・心理衛教工作坊',
+  'events.card1.title': '親子講座・心理衛教工作坊（規劃中）',
   'events.card1.body':
     '聊移民之後的壓力、孩子和父母之間說不通的地方。不用預約諮商，也不用開口講自己的事，在旁邊聽就好。',
-  'events.card2.title': '中文衛教文章',
+  'events.card2.title': '中文衛教文章（規劃中）',
   'events.card2.body': '用熟悉的語言，看懂自己的狀況，也看懂保險怎麼用。',
-  'events.card3.title': '保險怎麼報，我們一起看',
+  'events.card3.title': '保險怎麼報，我們一起看（規劃中）',
   'events.card3.body': 'RCC、CCC 是什麼資格、單據怎麼留、年底前要做什麼，我們幫你整理好。',
 
   /* ───────────── 原始文案：S5 信任 ───────────── */
   'trust.section': '信任',
   'trust.title': '你看到的每一件事，／都是真的',
-  'trust.item1': '每位諮商師的資格（RCC／CCC）都先審核，標示清楚。',
+  'trust.item1': '每位諮商師都標示名錄上的資格（RCC／CCC）與 BCACC 原始資料來源；資格尚未個別查核，請以 BCACC 官方資料為準。',
   'trust.item2': '推薦與心得，來自真正用過的人。我們不請沒用過的網紅代言。',
-  'trust.item3': '我們還在聽，已經訪談【】位諮商師、【】位家長，每一份意見都會改進服務。',
+  'trust.item3': '我們還在聽，每一份意見都會用來改進服務。',
 
   /* ───────────── 原始文案：S6 見證（show_testimonials） ───────────── */
   'testimonials.section': '見證',
@@ -101,12 +101,12 @@ export const zhHant = {
   'meta.brand': '新頁 NewPage Health',
   'meta.brandZh': '新頁',
   'meta.brandEn': 'NewPage Health',
-  'nav.scenes': '四個場景',
-  'nav.how': '怎麼運作',
-  'nav.events': '先來聽聽',
-  'nav.trust': '信任',
-  'nav.about': '關於新頁',
-  'nav.cta': '開始配對',
+  'nav.scenes': '你的故事',
+  'nav.how': '怎麼開始',
+  'nav.events': '先聽聽',
+  'nav.trust': '安心了解',
+  'nav.about': '認識新頁',
+  'nav.cta': '找人聊聊',
   'nav.home': '回到頁首',
 
   'showcase.title': '你可能也經歷過這些時刻',
@@ -289,7 +289,7 @@ export const zhHant = {
     '如果你或身邊的人有立即的危險，請撥打 911。需要情緒支持，可撥打或傳訊 9-8-8（加拿大自殺危機求助專線）。',
   // PM 已確認（D-02）：同一份文案用在 AI 模式與純示範（Mock）部署，所以兩種情況都說明
   'footer.demo':
-    '本網站為 AWS AI Builder Hackathon 示範版本，不是正式的心理健康服務；推薦的諮商師皆為虛構的示範資料。問卷不會收集或傳送個人資料。AI 助手連線時，你輸入的文字會傳送至第三方 AI 服務 Google Gemini 產生回覆，並依 Google Gemini API 的服務條款處理；示範模式則不會傳送至任何 AI 服務。新頁平台不主動保存對話內容，請勿輸入個人敏感資訊。',
+    '本網站為 AWS AI Builder Hackathon 示範版本，不是正式的心理健康服務。AI 助手推薦的諮商師來自 BCACC 公開名錄資料，資格尚未個別查核，費率、保險給付與接案狀態皆未確認，非正式合作或預約服務。問卷不會收集或傳送個人資料。AI 助手連線時，你輸入的文字會傳送至第三方 AI 服務 Google Gemini 產生回覆，並依 Google Gemini API 的服務條款處理；示範模式則不會傳送至任何 AI 服務。新頁平台不主動保存對話內容，請勿輸入個人敏感資訊。',
   'footer.copyright': '© 2026 新頁 NewPage Health',
 } as const
 
