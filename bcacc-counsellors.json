@@ -1,0 +1,1746 @@
+{
+  "schema_version": "1.0",
+  "source": "BCACC Find a Counsellor",
+  "profiles": [
+    {
+      "id": "aien-cathy-feng",
+      "display_name": "Aien (Cathy) Feng",
+      "practice_name": "Reborn Holistic Health Care",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Vancouver"
+      ],
+      "listed_languages": [
+        "Cantonese",
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling"
+      ],
+      "areas_of_practice": [
+        "Addictions",
+        "Adult Counselling",
+        "Adults",
+        "Anger",
+        "Anxiety",
+        "Borderline Personality Disorder",
+        "Career & Education",
+        "Chronic Illness",
+        "Chronic Pain",
+        "Communication Issues",
+        "Crisis Intervention",
+        "Depression",
+        "Eating Disorders",
+        "Eating Issues",
+        "Family Caregiver Counselling",
+        "Family Conflict",
+        "Grief and Loss",
+        "Individual Counselling (General)",
+        "Life Transitions",
+        "Mood Disorders",
+        "Multicultural Concerns",
+        "Obsessive Compulsive Disorder",
+        "Panic",
+        "Person-Centred",
+        "Personal Growth",
+        "Post Traumatic Stress",
+        "Relationships",
+        "Self-Harming Practices",
+        "Self Esteem",
+        "Shame and Chronic Shame",
+        "Sleep Difficulties",
+        "Sports Performance Enhancement",
+        "Stress",
+        "Substance Use Counselling",
+        "Suicide",
+        "Trauma",
+        "Weight Loss",
+        "Workplace Concerns"
+      ],
+      "modalities": [
+        "Acceptance and Commitment Therapy (ACT)",
+        "Anger Management",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Culturally Sensitive",
+        "Emotion-Focused Therapy",
+        "Meditation",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Motivational Interviewing",
+        "Narrative Therapy",
+        "Online Counselling",
+        "Person-Centred",
+        "Positive Psychology",
+        "Solution Focused Brief",
+        "Strength Based",
+        "Telephone Counselling"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Family Caregiver Counselling",
+          "Family Conflict"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "relationship_couples": [
+          "Relationships"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Post Traumatic Stress",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Grief and Loss",
+          "Post Traumatic Stress",
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "https://rebornholistichc.com/"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/aien-cathy-feng/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Vancouver"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "christina-chen",
+      "display_name": "Christina Chen",
+      "practice_name": "Christina Chen - Counselling & Psychotherapy",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Vancouver"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Abuse - Physical Emotional Sexual",
+        "Adult Counselling",
+        "Anxiety",
+        "Cancer Support",
+        "Career & Education",
+        "Child Counselling (11 to 13 yrs)",
+        "Chronic Illness",
+        "Communication Issues",
+        "Depression",
+        "Divorce Coach",
+        "Eating Issues",
+        "Elder Counselling",
+        "Family Caregiver Counselling",
+        "Family Conflict",
+        "Family of Origin",
+        "Goal-Setting",
+        "Grief and Loss",
+        "Grief and Loss - Pets",
+        "Grief and Loss - Suicide",
+        "Individual Counselling (General)",
+        "Intimacy",
+        "Life Coaching",
+        "Life Transitions",
+        "Menopause",
+        "Mood Disorders",
+        "Multicultural Concerns",
+        "Obesity",
+        "Panic",
+        "Parenting",
+        "Persistent Unresolved Long-term Issues",
+        "Person-Centred",
+        "Personal Growth",
+        "Relationships",
+        "Relationships - Alternative Structures",
+        "Relationships - Couples",
+        "Relationships - Dissolution | Separation | Divorce",
+        "Relationships - Infidelity",
+        "Relationships - Marriage",
+        "Relationships - Premarital",
+        "Retirement",
+        "Self-Harming Practices",
+        "Self Esteem",
+        "Shame and Chronic Shame",
+        "Sleep Difficulties",
+        "Spiritual",
+        "Stress",
+        "Trauma",
+        "Weight Loss",
+        "Women's Concerns",
+        "Workplace Concerns"
+      ],
+      "modalities": [
+        "Adlerian Therapy",
+        "Attachment-based Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Collaborative Couple Therapy",
+        "Culturally Sensitive",
+        "Existential",
+        "Eye Movement Desensitization and Reprocessing (EMDR)",
+        "Grief Counselling",
+        "Humanistic",
+        "Motivational Interviewing",
+        "Multicultural | Culturally Sensitive",
+        "Narrative Therapy",
+        "Online Counselling",
+        "Person-Centred",
+        "Positive Psychology",
+        "Strength Based"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Child Counselling (11 to 13 yrs)",
+          "Family Caregiver Counselling",
+          "Family Conflict",
+          "Family of Origin",
+          "Parenting"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "relationship_couples": [
+          "Relationships",
+          "Relationships - Alternative Structures",
+          "Relationships - Couples",
+          "Relationships - Dissolution | Separation | Divorce",
+          "Relationships - Infidelity",
+          "Relationships - Marriage",
+          "Relationships - Premarital"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Grief and Loss",
+          "Grief and Loss - Pets",
+          "Grief and Loss - Suicide",
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "http://christinachen.ca"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/christina-chen/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Vancouver"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "david-daoquan-zhang",
+      "display_name": "David Daoquan Zhang",
+      "practice_name": "Rockspring Counselling",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Richmond"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Adult Counselling",
+        "Anger",
+        "Anxiety",
+        "Children",
+        "Communication Issues",
+        "Depression",
+        "Domestic Violence",
+        "Family Counselling",
+        "Goal-Setting",
+        "Grief and Loss",
+        "Individual Counselling (General)",
+        "Mood Disorders",
+        "Parenting",
+        "Phobias",
+        "Post Traumatic Stress",
+        "Relationships - Couples",
+        "Relationships - Marriage",
+        "Relationships - Premarital",
+        "Spiritual",
+        "Stress",
+        "Suicide",
+        "Trauma",
+        "Workplace Concerns"
+      ],
+      "modalities": [
+        "Anger Management",
+        "Attachment-based Therapy",
+        "Brief Therapy",
+        "Christian Counselling",
+        "Client-Directed Outcome-Informed Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Eye Movement Desensitization and Reprocessing (EMDR)",
+        "Gottman Method Couples Therapy",
+        "Internal Family Systems",
+        "Narrative Therapy",
+        "Person-Centred",
+        "Play Therapy",
+        "Strength Based"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Children",
+          "Family Counselling",
+          "Parenting"
+        ],
+        "relationship_couples": [
+          "Relationships - Couples",
+          "Relationships - Marriage",
+          "Relationships - Premarital"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Post Traumatic Stress",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Grief and Loss",
+          "Post Traumatic Stress",
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "https://www.psychologytoday.com/ca/therapists/david-zhang-surrey-bc/1039727"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/david-daoquan-zhang/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Richmond"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "jennifer-lei-king",
+      "display_name": "Jennifer Lei King",
+      "practice_name": "Inter-Cultural Association of Greater Victoria",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Victoria"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Adults",
+        "Anger",
+        "Anxiety",
+        "Career & Education",
+        "Child Counselling (11 to 13 yrs)",
+        "Communication Issues",
+        "Depression",
+        "Goal-Setting",
+        "Individual Counselling (General)",
+        "Multicultural Concerns",
+        "Obesity",
+        "Parenting",
+        "Person-Centred",
+        "Racism",
+        "Self Esteem",
+        "Stress",
+        "Teen | Adolescent Counselling (14 - 19 yrs)",
+        "Weight Loss",
+        "Women's Concerns"
+      ],
+      "modalities": [
+        "Art Therapy",
+        "Culturally Sensitive",
+        "Expressive Arts Therapy",
+        "Group Therapy",
+        "Online Counselling",
+        "Person-Centred",
+        "Strength Based"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Child Counselling (11 to 13 yrs)",
+          "Parenting",
+          "Teen | Adolescent Counselling (14 - 19 yrs)"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Stress"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "https://www.icavictoria.org/ "
+      ],
+      "source_url": "https://bcacc.ca/counsellors/jennifer-lei-king/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Victoria"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "jessy-lok",
+      "display_name": "Jessy Lok",
+      "practice_name": "Jessy Lok Counselling",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Vancouver"
+      ],
+      "listed_languages": [
+        "Cantonese",
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Adult Counselling",
+        "Adults",
+        "Anger",
+        "Anxiety",
+        "Child Counselling (6 to 10 yrs)",
+        "Child Counselling (11 to 13 yrs)",
+        "Children",
+        "Communication Issues",
+        "Depression",
+        "Goal-Setting",
+        "Individual Counselling (General)",
+        "Life Transitions",
+        "Parenting",
+        "Person-Centred",
+        "Personal Growth",
+        "Relationships",
+        "Relationships - Couples",
+        "Relationships - Marriage",
+        "Self Esteem",
+        "Shame and Chronic Shame",
+        "Sleep Difficulties",
+        "Stress"
+      ],
+      "modalities": [
+        "Acceptance and Commitment Therapy (ACT)",
+        "Adlerian Therapy",
+        "Attachment-based Therapy",
+        "Body-Centred Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Cognitive Processing Therapy (CPT)",
+        "Emotion-Focused Therapy",
+        "Emotionally Focused Couples Therapy (EFT)",
+        "Gottman Method Couples Therapy",
+        "Grief Counselling",
+        "Humanistic",
+        "Internal Family Systems",
+        "Interpersonal Therapy",
+        "Meditation",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Motivational Interviewing",
+        "Narrative Therapy",
+        "Online Counselling",
+        "Person-Centred",
+        "Solution Focused Brief",
+        "Somatic",
+        "Strength Based"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Child Counselling (6 to 10 yrs)",
+          "Child Counselling (11 to 13 yrs)",
+          "Children",
+          "Parenting"
+        ],
+        "relationship_couples": [
+          "Relationships",
+          "Relationships - Couples",
+          "Relationships - Marriage"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Stress"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "http://www.jessylokcounselling.com"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/jessy-lok/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Vancouver"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "jianbin-mars-qiu",
+      "display_name": "Jianbin (Mars) Qiu",
+      "practice_name": null,
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Vancouver"
+      ],
+      "listed_languages": [
+        "Cantonese",
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Adult Counselling",
+        "Adults",
+        "Anxiety",
+        "Career & Education",
+        "Child Counselling (0 to 6 yrs)",
+        "Child Counselling (6 to 10 yrs)",
+        "Child Counselling (11 to 13 yrs)",
+        "Children",
+        "Communication Issues",
+        "Depression",
+        "Family Conflict",
+        "Family Counselling",
+        "Gender Identity",
+        "Intimacy",
+        "LGBTQ2",
+        "Life Transitions",
+        "Men's Concerns",
+        "Multicultural Concerns",
+        "Person-Centred",
+        "Post Traumatic Stress",
+        "Racialized Violence",
+        "Racism",
+        "Relationships",
+        "Relationships - Couples",
+        "Relationships - Dissolution | Separation | Divorce",
+        "Relationships - Marriage",
+        "Relationships - Premarital",
+        "Retirement",
+        "Self Esteem",
+        "Stress",
+        "Transgender - Social / Physical Transition",
+        "Trauma"
+      ],
+      "modalities": [
+        "Acceptance and Commitment Therapy (ACT)",
+        "Adlerian Therapy",
+        "Art Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Culturally Sensitive",
+        "Existential",
+        "Expressive Arts Therapy",
+        "Gottman Method Couples Therapy",
+        "Humanistic",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Online Counselling",
+        "Person-Centred",
+        "Solution Focused Brief",
+        "Strength Based"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Child Counselling (0 to 6 yrs)",
+          "Child Counselling (6 to 10 yrs)",
+          "Child Counselling (11 to 13 yrs)",
+          "Children",
+          "Family Conflict",
+          "Family Counselling"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "relationship_couples": [
+          "Relationships",
+          "Relationships - Couples",
+          "Relationships - Dissolution | Separation | Divorce",
+          "Relationships - Marriage",
+          "Relationships - Premarital"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Post Traumatic Stress",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Post Traumatic Stress",
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [],
+      "source_url": "https://bcacc.ca/counsellors/jianbin-mars-qiu/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Vancouver"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "jing-zhang",
+      "display_name": "Jing Zhang",
+      "practice_name": "N/A",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Vancouver",
+        "Surrey"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Adults",
+        "Anger",
+        "Anxiety",
+        "Borderline Personality Disorder",
+        "Career & Education",
+        "Chronic Pain",
+        "Depression",
+        "Domestic Violence",
+        "Eating Disorders",
+        "Family Counselling"
+      ],
+      "modalities": [
+        "Acceptance and Commitment Therapy (ACT)",
+        "Adlerian Therapy",
+        "Anger Management",
+        "Attachment-based Therapy",
+        "Body-Centred Therapy",
+        "Brief Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Dialectical Behaviour Therapy",
+        "Dreamwork",
+        "Emotionally Focused Couples Therapy (EFT)",
+        "Experiential",
+        "Grief Counselling",
+        "Internal Family Systems",
+        "Jungian Therapy",
+        "Meditation",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Narrative Therapy"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Family Counselling"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [],
+      "source_url": "https://bcacc.ca/counsellors/jing-zhang/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Vancouver",
+        "Surrey"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "jingyuan-zhang",
+      "display_name": "Jingyuan Zhang",
+      "practice_name": "JY ZHANG",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Vancouver"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Adult Counselling",
+        "Anger",
+        "Anxiety",
+        "Borderline Personality Disorder",
+        "Cancer Support",
+        "Chronic Illness",
+        "Chronic Pain",
+        "Depression",
+        "Eating Disorders",
+        "Family Conflict",
+        "Goal-Setting",
+        "Grief and Loss",
+        "Indigenous | First Nations",
+        "Intimacy",
+        "Life Coaching",
+        "Mood Disorders",
+        "Multicultural Concerns",
+        "Obesity",
+        "Obsessive Compulsive Disorder",
+        "Panic",
+        "Persistent Unresolved Long-term Issues",
+        "Person-Centred",
+        "Personal Growth",
+        "Post Traumatic Stress",
+        "Relationships",
+        "Relationships - Couples",
+        "Relationships - Infidelity",
+        "Relationships - Premarital",
+        "Sexual Assault",
+        "Shame and Chronic Shame",
+        "Sleep Difficulties",
+        "Spiritual",
+        "Stress",
+        "Substance Use Counselling",
+        "Trauma",
+        "Trauma - Accidents Death Loss",
+        "Weight Loss",
+        "Workplace Concerns"
+      ],
+      "modalities": [
+        "Attachment-based Therapy",
+        "Christian Counselling",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Emotionally Focused Couples Therapy (EFT)",
+        "Eye Movement Desensitization and Reprocessing (EMDR)",
+        "Grief Counselling",
+        "Group Therapy",
+        "Internal Family Systems",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Online Counselling",
+        "Person-Centred",
+        "Strength Based"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Family Conflict"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "relationship_couples": [
+          "Relationships",
+          "Relationships - Couples",
+          "Relationships - Infidelity",
+          "Relationships - Premarital"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Post Traumatic Stress",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Grief and Loss",
+          "Post Traumatic Stress",
+          "Trauma",
+          "Trauma - Accidents Death Loss"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [],
+      "source_url": "https://bcacc.ca/counsellors/jingyuan-zhang/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Vancouver"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "jun-zhong",
+      "display_name": "Jun Zhong",
+      "practice_name": "Jun Zhong Counselling",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Richmond",
+        "Vancouver"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling"
+      ],
+      "areas_of_practice": [
+        "Abuse - Physical Emotional Sexual",
+        "Anxiety",
+        "Depression",
+        "Domestic Violence",
+        "Multicultural Concerns",
+        "Panic",
+        "Post Traumatic Stress",
+        "Relationships",
+        "Self Esteem",
+        "Sexual Assault",
+        "Stress",
+        "Trauma"
+      ],
+      "modalities": [
+        "Adlerian Therapy",
+        "Attachment-based Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Experiential",
+        "Focusing Oriented Therapy (FOT)",
+        "Gottman Method Couples Therapy",
+        "Multicultural | Culturally Sensitive",
+        "Person-Centred",
+        "Satir Transformational Systemic Therapy",
+        "Solution Focused Brief Therapy"
+      ],
+      "category_evidence": {
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "relationship_couples": [
+          "Relationships"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Post Traumatic Stress",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Post Traumatic Stress",
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [],
+      "source_url": "https://bcacc.ca/counsellors/jun-zhong/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Richmond",
+        "Vancouver"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "kai-lin-yang",
+      "display_name": "Kai-Lin Yang",
+      "practice_name": "Vancouver Mindfulness Counselling Services",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Burnaby"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling"
+      ],
+      "areas_of_practice": [
+        "Adult Counselling",
+        "Anxiety",
+        "Depression",
+        "End of Life Counselling",
+        "Individual Counselling (General)",
+        "Life Coaching",
+        "Life Transitions",
+        "Multicultural Concerns",
+        "Panic",
+        "Personal Growth",
+        "Relationships",
+        "Relationships - Couples",
+        "Relationships - Marriage",
+        "Self Esteem",
+        "Spiritual",
+        "Stress",
+        "Trauma"
+      ],
+      "modalities": [
+        "Body-Centred Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Culturally Sensitive",
+        "Existential",
+        "Experiential",
+        "Focusing Oriented Therapy (FOT)",
+        "Gestalt Therapy",
+        "Gottman Method Couples Therapy",
+        "Hakomi Therapy",
+        "Humanistic",
+        "Integrative",
+        "Mediation",
+        "Meditation",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Multicultural | Culturally Sensitive",
+        "Online Counselling",
+        "Relational Psychotherapy",
+        "Telephone Counselling",
+        "Transpersonal",
+        "Traumatic Incident Reduction"
+      ],
+      "category_evidence": {
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "relationship_couples": [
+          "Relationships",
+          "Relationships - Couples",
+          "Relationships - Marriage"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "https://myc-s-site.thinkific.com/pages/counselling"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/kai-lin-yang/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Burnaby"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "rachel-miao",
+      "display_name": "Rachel Miao",
+      "practice_name": "Circle of Quiet Counselling",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Vancouver"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Addictions",
+        "Adult Counselling",
+        "Adults",
+        "Anxiety",
+        "Attention Deficit | Hyperactivity",
+        "Depression",
+        "Goal-Setting",
+        "Individual Counselling (General)",
+        "Life Transitions",
+        "Person-Centred",
+        "Personal Growth",
+        "Relationships",
+        "Self Esteem",
+        "Sleep Difficulties",
+        "Spiritual",
+        "Stress",
+        "Trauma",
+        "Workplace Concerns"
+      ],
+      "modalities": [
+        "Acceptance and Commitment Therapy (ACT)",
+        "Emotion-Focused Therapy",
+        "Motivational Interviewing",
+        "Online Counselling",
+        "Somatic"
+      ],
+      "category_evidence": {
+        "relationship_couples": [
+          "Relationships"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "https://circleofquietcounselling.ca/"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/rachel-miao/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Vancouver"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "shennan-li",
+      "display_name": "Shennan Li",
+      "practice_name": "Shennan Li Counselling",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Victoria",
+        "Vancouver"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Abuse - Physical Emotional Sexual",
+        "Addictions",
+        "Adult Counselling",
+        "Adults",
+        "Anger",
+        "Anxiety",
+        "Career & Education",
+        "Chronic Pain",
+        "Communication Issues",
+        "Depression",
+        "Disabilities",
+        "Domestic Violence",
+        "Eating Disorders",
+        "Eating Issues",
+        "Elder Counselling",
+        "Family Caregiver Counselling",
+        "Family Conflict",
+        "Grief and Loss",
+        "Grief and Loss - Pets",
+        "Individual Counselling (General)",
+        "Intimacy",
+        "LGBTQ2",
+        "Life Transitions",
+        "Panic",
+        "Person-Centred",
+        "Personal Growth",
+        "Phobias",
+        "Racism",
+        "Relationships",
+        "Relationships - LGBTQ2",
+        "Self Esteem",
+        "Shame and Chronic Shame",
+        "Teen | Adolescent Counselling (14 - 19 yrs)",
+        "Trauma"
+      ],
+      "modalities": [
+        "Attachment-based Therapy",
+        "Culturally Sensitive",
+        "Existential",
+        "Feminist",
+        "Grief Counselling",
+        "Humanistic",
+        "Motivational Interviewing",
+        "Online Counselling",
+        "Person-Centred",
+        "Strength Based"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Family Caregiver Counselling",
+          "Family Conflict",
+          "Teen | Adolescent Counselling (14 - 19 yrs)"
+        ],
+        "relationship_couples": [
+          "Relationships",
+          "Relationships - LGBTQ2"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression"
+        ],
+        "trauma_grief": [
+          "Grief and Loss",
+          "Grief and Loss - Pets",
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "http://www.shennanli.com"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/shennan-li/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Victoria",
+        "Vancouver"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "sze-oi-lau",
+      "display_name": "Sze-Oi Lau",
+      "practice_name": "Dr. Lau, Sze Oi Ed.D. Rcc#1813",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Richmond"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Abuse - Physical Emotional Sexual",
+        "Adult Counselling",
+        "Anxiety",
+        "Attention Deficit | Hyperactivity",
+        "Autism",
+        "Cancer Support",
+        "Career & Education",
+        "Child Counselling (6 to 10 yrs)",
+        "Child Counselling (11 to 13 yrs)",
+        "Children",
+        "Chronic Pain",
+        "Codependency",
+        "Communication Issues",
+        "Custody Concerns - Separation / Divorce",
+        "Depression",
+        "Divorce Coach",
+        "Domestic Violence",
+        "EAP | EFAP",
+        "Elder Counselling",
+        "Family Caregiver Counselling",
+        "Family Conflict",
+        "Family Counselling",
+        "Grief and Loss",
+        "Individual Counselling (General)",
+        "Mood Disorders",
+        "Multicultural Concerns",
+        "Person-Centred",
+        "Personal Growth",
+        "Phobias",
+        "Post Traumatic Stress",
+        "Relationships",
+        "Relationships - Couples",
+        "Relationships - Dissolution | Separation | Divorce",
+        "Self Esteem",
+        "Shame and Chronic Shame",
+        "Spiritual",
+        "Stress",
+        "Suicidal Ideation - Adult",
+        "Suicidal Ideation - Teen | Tween | Child",
+        "Trauma",
+        "Trauma - Accidents Death Loss",
+        "Women's Concerns"
+      ],
+      "modalities": [
+        "Accelerated Experiential Dynamic Psychotherapy (AEDP)",
+        "Anger Management",
+        "Art Therapy",
+        "Attachment-based Therapy",
+        "Bowen Family Systems",
+        "Brief Therapy",
+        "Christian Counselling",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Collaborative Couple Therapy",
+        "Contemporary Psychoanalytic Self Psychology",
+        "Critical Incident Stress Management",
+        "Culturally Sensitive",
+        "Emotionally Focused Couples Therapy (EFT)",
+        "Existential",
+        "Experiential",
+        "Expressive Arts Therapy",
+        "Focusing Oriented Therapy (FOT)",
+        "Grief Counselling",
+        "Group Therapy",
+        "Humanistic",
+        "Integrative",
+        "Intensive Short-Term Psychodyamic Therapy (ISTDP)",
+        "Internal Family Systems",
+        "Jungian Therapy",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Narrative Therapy",
+        "Online Counselling",
+        "Person-Centred",
+        "Play Therapy",
+        "Positive Psychology",
+        "Psychoanalytic Psychotherapy",
+        "Sandplay",
+        "Satir Transformational Systemic Therapy",
+        "Solution Focused Brief",
+        "Telephone Counselling"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Child Counselling (6 to 10 yrs)",
+          "Child Counselling (11 to 13 yrs)",
+          "Children",
+          "Family Caregiver Counselling",
+          "Family Conflict",
+          "Family Counselling",
+          "Suicidal Ideation - Teen | Tween | Child"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "relationship_couples": [
+          "Relationships",
+          "Relationships - Couples",
+          "Relationships - Dissolution | Separation | Divorce"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Post Traumatic Stress",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Grief and Loss",
+          "Post Traumatic Stress",
+          "Trauma",
+          "Trauma - Accidents Death Loss"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "http://www.seedrart.com"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/sze-oi-lau/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Richmond"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "wan-yi-huang",
+      "display_name": "Wan Yi Huang",
+      "practice_name": "ARTivity Finder Counselling Inc.",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Port Coquitlam"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Adult Counselling",
+        "Adults",
+        "Anxiety",
+        "Autism",
+        "Cancer Support",
+        "Child Counselling (6 to 10 yrs)",
+        "Child Counselling (11 to 13 yrs)",
+        "Depression",
+        "Family Conflict",
+        "Goal-Setting",
+        "Grief and Loss",
+        "Grief and Loss - Pets",
+        "Individual Counselling (General)",
+        "Multicultural Concerns",
+        "Parenting",
+        "Person-Centred",
+        "Personal Growth",
+        "Racism",
+        "Self Esteem",
+        "Spiritual",
+        "Stress",
+        "Trauma - Accidents Death Loss"
+      ],
+      "modalities": [
+        "Adlerian Therapy",
+        "Art Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Culturally Sensitive",
+        "Grief Counselling",
+        "Group Therapy",
+        "Jungian Therapy",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Narrative Therapy",
+        "Online Counselling",
+        "Person-Centred",
+        "Satir Transformational Systemic Therapy"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Child Counselling (6 to 10 yrs)",
+          "Child Counselling (11 to 13 yrs)",
+          "Family Conflict",
+          "Parenting"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Grief and Loss",
+          "Grief and Loss - Pets",
+          "Trauma - Accidents Death Loss"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "https://artivityfinder.com"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/wan-yi-huang/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Port Coquitlam"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "xinyi-wang",
+      "display_name": "Xinyi Wang",
+      "practice_name": "Chroma Counselling",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Vancouver"
+      ],
+      "listed_languages": [
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Abuse - Physical Emotional Sexual",
+        "Adults",
+        "Anger",
+        "Anxiety",
+        "Borderline Personality Disorder",
+        "Communication Issues",
+        "Crisis Intervention",
+        "Depression",
+        "EAP | EFAP",
+        "Gender Identity",
+        "Goal-Setting",
+        "Individual Counselling (General)",
+        "Intimacy",
+        "LGBTQ2",
+        "Life Transitions",
+        "Mediation",
+        "Multicultural Concerns",
+        "Panic",
+        "Parenting",
+        "Parenting - Blended Families",
+        "Person-Centred",
+        "Personal Growth",
+        "Phobias",
+        "Post Traumatic Stress",
+        "Racism",
+        "Relationships",
+        "Relationships - Couples",
+        "Relationships - Dissolution | Separation | Divorce",
+        "Relationships - LGBTQ2",
+        "Relationships - Marriage",
+        "Self-Harming Practices",
+        "Self Esteem",
+        "Stress",
+        "Suicidal Ideation - Adult",
+        "Suicidal Ideation - Teen | Tween | Child",
+        "Suicide",
+        "Trauma",
+        "Trauma - Accidents Death Loss",
+        "Traumatic Birth",
+        "Weight Loss",
+        "Women's Concerns",
+        "Workplace Concerns"
+      ],
+      "modalities": [
+        "Anger Management",
+        "Brief Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Critical Incident Stress Management",
+        "Culturally Sensitive",
+        "Dialectical Behaviour Therapy",
+        "Eye Movement Desensitization and Reprocessing (EMDR)",
+        "Humanistic",
+        "Internal Family Systems",
+        "Meditation",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Motivational Interviewing",
+        "Online Counselling",
+        "Person-Centred",
+        "Positive Psychology",
+        "Psychoanalytic Psychotherapy",
+        "Solution Focused Brief",
+        "Strength Based"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Parenting",
+          "Parenting - Blended Families",
+          "Suicidal Ideation - Teen | Tween | Child"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "relationship_couples": [
+          "Relationships",
+          "Relationships - Couples",
+          "Relationships - Dissolution | Separation | Divorce",
+          "Relationships - LGBTQ2",
+          "Relationships - Marriage"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Post Traumatic Stress",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Post Traumatic Stress",
+          "Trauma",
+          "Trauma - Accidents Death Loss",
+          "Traumatic Birth"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [],
+      "source_url": "https://bcacc.ca/counsellors/xinyi-wang/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Vancouver"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "ying-fung-alvina-lui",
+      "display_name": "Ying Fung (Alvina) Lui",
+      "practice_name": "Evergreen Rehab & Wellness – Burquitlam Lougheed (West Coquitlam)",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [
+        "Coquitlam",
+        "Burnaby"
+      ],
+      "listed_languages": [
+        "Cantonese",
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling",
+        "In Person counselling"
+      ],
+      "areas_of_practice": [
+        "Addictions",
+        "Alzheimer's | Dementia",
+        "Anger",
+        "Anxiety",
+        "Attention Deficit | Hyperactivity",
+        "Cancer Support",
+        "Chronic Illness",
+        "Chronic Pain",
+        "Communication Issues",
+        "Depression",
+        "Elder Counselling",
+        "Family Caregiver Counselling",
+        "Goal-Setting",
+        "Grief and Loss",
+        "Life Transitions",
+        "Mood Disorders",
+        "Obsessive Compulsive Disorder",
+        "Panic",
+        "Personal Growth",
+        "Phobias",
+        "Post Traumatic Stress",
+        "Relationships",
+        "Sleep Difficulties",
+        "Stress",
+        "Trauma",
+        "Women's Concerns",
+        "Workplace Concerns"
+      ],
+      "modalities": [
+        "Acceptance and Commitment Therapy (ACT)",
+        "Anger Management",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Cognitive Processing Therapy (CPT)",
+        "Dialectical Behaviour Therapy",
+        "Grief Counselling",
+        "Motivational Interviewing"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Family Caregiver Counselling"
+        ],
+        "relationship_couples": [
+          "Relationships"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Post Traumatic Stress",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Grief and Loss",
+          "Post Traumatic Stress",
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "https://evergreenclinic.ca/about-us/alvina-lui/"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/ying-fung-alvina-lui/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Coquitlam",
+        "Burnaby"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "yue-chang",
+      "display_name": "Yue Chang",
+      "practice_name": "InnerStrength Counselling Inc.",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [],
+      "listed_languages": [
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling"
+      ],
+      "areas_of_practice": [
+        "Adult Counselling",
+        "Anger",
+        "Anxiety",
+        "Career & Education",
+        "Communication Issues",
+        "Depression",
+        "Family Conflict",
+        "Individual Counselling (General)",
+        "Life Coaching",
+        "Life Transitions",
+        "Multicultural Concerns",
+        "Person-Centred",
+        "Personal Growth",
+        "Relationships",
+        "Self Esteem",
+        "Stress",
+        "Women's Concerns",
+        "Workplace Concerns"
+      ],
+      "modalities": [
+        "Cognitive Behavioural Therapy (CBT)",
+        "Culturally Sensitive",
+        "Online Counselling",
+        "Positive Psychology",
+        "Solution Focused Brief",
+        "Telephone Counselling"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Family Conflict"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "relationship_couples": [
+          "Relationships"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Stress"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [
+        "http://www.internalpowercounselling.com"
+      ],
+      "source_url": "https://bcacc.ca/counsellors/yue-chang/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [
+        "Online",
+        "Telephone"
+      ],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    },
+    {
+      "id": "zhanhong-viola-su",
+      "display_name": "Zhanhong (Viola) Su",
+      "practice_name": "RUIMU Counselling",
+      "directory_designation": "RCC",
+      "rcc_number_listed": null,
+      "rcc_register_verification": "not_checked",
+      "office_cities": [],
+      "listed_languages": [
+        "Cantonese",
+        "English",
+        "Mandarin"
+      ],
+      "session_styles": [
+        "Online video counselling",
+        "Telephone counselling"
+      ],
+      "areas_of_practice": [
+        "Adult Counselling",
+        "Anger",
+        "Anxiety",
+        "Attention Deficit | Hyperactivity",
+        "Autism",
+        "Child Counselling (0 to 6 yrs)",
+        "Child Counselling (6 to 10 yrs)",
+        "Child Counselling (11 to 13 yrs)",
+        "Depression",
+        "Goal-Setting",
+        "Individual Counselling (General)",
+        "Life Transitions",
+        "Multicultural Concerns",
+        "Parenting",
+        "Person-Centred",
+        "Personal Growth",
+        "Self Esteem",
+        "Stress",
+        "Suicidal Ideation - Teen | Tween | Child",
+        "Teen | Adolescent Counselling (14 - 19 yrs)",
+        "Trauma"
+      ],
+      "modalities": [
+        "Acceptance and Commitment Therapy (ACT)",
+        "Anger Management",
+        "Applied Behavioural Analysis",
+        "Art Therapy",
+        "Brief Therapy",
+        "Cognitive Behavioural Therapy (CBT)",
+        "Culturally Sensitive",
+        "Dialectical Behaviour Therapy",
+        "Emotion-Focused Therapy",
+        "Humanistic",
+        "Integrative",
+        "Meditation",
+        "Mindfulness-based Cognitive-behavioural Therapy",
+        "Motivational Interviewing",
+        "Narrative Therapy",
+        "Online Counselling",
+        "Person-Centred",
+        "Play Therapy",
+        "Sandplay",
+        "Strength Based",
+        "Telephone Counselling"
+      ],
+      "category_evidence": {
+        "parenting_family": [
+          "Child Counselling (0 to 6 yrs)",
+          "Child Counselling (6 to 10 yrs)",
+          "Child Counselling (11 to 13 yrs)",
+          "Parenting",
+          "Suicidal Ideation - Teen | Tween | Child",
+          "Teen | Adolescent Counselling (14 - 19 yrs)"
+        ],
+        "migration_culture": [
+          "Multicultural Concerns"
+        ],
+        "anxiety_depression_stress": [
+          "Anxiety",
+          "Depression",
+          "Stress"
+        ],
+        "trauma_grief": [
+          "Trauma"
+        ]
+      },
+      "availability_labels": [],
+      "professional_websites": [],
+      "source_url": "https://bcacc.ca/counsellors/zhanhong-viola-su/",
+      "retrieved_on": "2026-12-10",
+      "source_location_labels": [],
+      "publication_status": "research_only",
+      "accepting_new_clients": null
+    }
+  ]
+}
