@@ -59,6 +59,10 @@ export interface Match {
   bio: string
   is_demo?: boolean
   code_switch?: boolean
+  /** BCACC 內部展示：名錄研究資料（未查核、非正式合作） */
+  research_only?: boolean
+  /** BCACC 內部展示：原始名錄頁面 */
+  source_url?: string
   score: number
   match_reasons: string[]
   why_she_gets_you: string
@@ -160,6 +164,8 @@ export interface Health {
   llm_ready?: boolean
   /** Netlify Functions：Demo 存取碼是否正確（FastAPI 後端沒有這個欄位） */
   access_ok?: boolean
+  /** Netlify Functions：這個存取碼會用哪一份諮商師資料 */
+  dataset?: 'demo' | 'bcacc_research'
 }
 
 /** 喚醒後端並回傳狀態；連不上時回傳 null。存取碼不對時 llm_ready 視為 false（顯示 API Error）。 */

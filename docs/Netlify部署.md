@@ -75,6 +75,31 @@ netlify deploy --build --prod
 
 送出對話就會呼叫 Gemini，會產生費用。
 
+## BCACC 內部展示（需團隊核准後才部署）
+
+一般使用者（Demo 存取碼）永遠只看到 6 位虛構諮商師；只有帶**內部授權碼**的請求，才會用 18 位 BCACC 名錄資料媒合。
+名錄 JSON 不進 Git、不進前端、不在公開靜態目錄，只打包進 `chat` Function（`netlify.toml` 的 `[functions.chat] included_files`）。
+
+| 變數（Netlify 網頁設定，Secret 勾選見說明） | 值 |
+|---|---|
+| `COUNSELLOR_DATASET` | `bcacc_research`（沒設定或 `demo` = 只有虛構資料） |
+| `INTERNAL_ACCESS_CODE` | 內部授權碼（勾選 Secret；必須和 `DEMO_ACCESS_CODE` 不同，相同時內部模式自動停用） |
+| `BCACC_DATA_PATH` | `private/bcacc-counsellors.json`（Function 套件內的相對路徑；本機 `netlify dev` 用絕對路徑） |
+
+部署步驟（在 repo 根目錄）：
+
+```bash
+cd landing && npm run bcacc:stage && cd ..   # 把 repo 外的名錄複製到 landing/netlify/private/（Git 已忽略）
+netlify deploy --build --dir landing/dist --functions landing/netlify/functions --message "BCACC internal preview" --json
+cd landing && npm run bcacc:unstage && cd ..  # 部署完刪除本機複本（選擇性）
+```
+
+- 名錄讀不到時 `/api/chat` 對內部授權碼回 503，不會改用其他資料；Demo 存取碼不受影響。
+- `/health` 帶內部授權碼時回 `dataset: "bcacc_research"`，否則 `demo`；不回任何名錄內容。
+- 推薦卡片顯示：姓名、城市與服務方式、語言、專業領域（只對應名錄原文）、媒合理由與原文依據、BCACC 原始頁面連結；
+  資格標示「RCC Register 尚未個別查核」，費率、保險給付、接案狀態標示「未確認」，並附「BCACC 公開名錄資料，僅供內部研究及展示，非正式合作或預約服務」。
+- 停用：把 `COUNSELLOR_DATASET` 改回 `demo`（或刪除 `INTERNAL_ACCESS_CODE`）後重新部署；要從 Netlify 移除資料，需在沒有 stage 檔案的情況下重新部署。
+
 ## 純示範（Mock）ZIP 備援
 
 不需要 Functions，也不呼叫 AI，可以直接拖放到 Netlify 部署。

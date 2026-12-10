@@ -9,7 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test:functions": "node scripts/test-functions.mjs",
-    "research:bcacc": "node scripts/research-bcacc.mjs"
+    "research:bcacc": "node scripts/research-bcacc.mjs",
+    "bcacc:stage": "node scripts/stage-bcacc.mjs",
+    "bcacc:unstage": "node scripts/stage-bcacc.mjs --remove"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.3.1",

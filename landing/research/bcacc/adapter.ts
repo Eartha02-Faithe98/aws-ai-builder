@@ -106,7 +106,10 @@ export function adaptProfile(p: BcaccProfile): AdaptedProfile {
       rate_per_session: null, // 不推定費率
       accepting_new_clients: p.accepting_new_clients, // 原值（目前全為 null＝未確認）
       bio: p.practice_name ?? '',
-      credential: `${p.directory_designation}（名錄列示，RCC Register：${p.rcc_register_verification}；${p.publication_status}）`,
+      credential:
+        p.rcc_register_verification === 'not_checked'
+          ? `${p.directory_designation}（BCACC 名錄列示；RCC Register 尚未個別查核）`
+          : `${p.directory_designation}（BCACC 名錄列示；RCC Register：${p.rcc_register_verification}）`,
       is_demo: false,
     },
     evidence,

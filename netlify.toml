@@ -10,6 +10,11 @@
   # Vite 8 requires Node ^20.19 or >=22.12
   NODE_VERSION = "22"
 
+# BCACC 內部展示：名錄 JSON 只打包進 chat Function（路徑相對於 base = landing），不在 publish 目錄、不進 Git。
+# 部署前執行 npm run bcacc:stage 複製進 landing/netlify/private/；沒有檔案時照常部署（只有虛構示範資料）。
+[functions.chat]
+  included_files = ["netlify/private/**"]
+
 # /chat 獨立 AI 助手：dist/chat/index.html。沒有結尾斜線或重新整理子路徑時也回到同一頁
 [[redirects]]
   from = "/chat"

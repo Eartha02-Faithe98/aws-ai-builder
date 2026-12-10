@@ -33,7 +33,7 @@ const checks: [string, boolean][] = [
   ['費率全部為 null（不推定）', pool.every((c) => c.rate_per_session === null)],
   ['中英夾雜全部為 false（名錄未列，不推定）', pool.every((c) => c.code_switch === false)],
   ['接案狀態與原始資料相同（不推定）', adapted.every((a, i) => a.counsellor.accepting_new_clients === raw.profiles[i].accepting_new_clients)],
-  ['卡片標示非示範資料、含查核狀態', pool.every((c) => c.is_demo === false && /not_checked/.test(c.credential ?? ''))],
+  ['卡片標示非示範資料、含查核狀態', pool.every((c) => c.is_demo === false && /尚未個別查核/.test(c.credential ?? ''))],
 ]
 
 /* ───────────── 情境（只用文字 → 關鍵字標籤，和示範模式同一套規則） ───────────── */

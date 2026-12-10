@@ -176,6 +176,8 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
           : 'ai'
   const demoReplies = mode === 'demo'
   const needCode = !isMockMode && health?.access_ok === false
+  /** 內部授權碼 → BCACC 研究資料（由伺服器判斷；前端只顯示對應的說明） */
+  const research = health?.dataset === 'bcacc_research'
 
   const start = () => {
     update(chat.id, (c) => ({ ...c, consented: true }))
@@ -195,6 +197,11 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
       return
     }
     setCodeState('idle')
+    if (h?.dataset === 'bcacc_research' && !research) {
+      // 內部展示的資料說明不同：換成對應的同意文字，請使用者重新閱讀並勾選
+      setAgree(false)
+      return
+    }
     start()
   }
 
@@ -302,7 +309,17 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
           {!chat.consented ? (
             <div className="chat-consent">
               <p className="chat-card-title">{t('chat.consent.title')}</p>
-              <p>{t(demoReplies ? 'chat.consent.bodyMock' : 'chat.consent.body')}</p>
+              <p>
+                {t(
+                  research
+                    ? demoReplies
+                      ? 'chat.consent.bodyResearchMock'
+                      : 'chat.consent.bodyResearch'
+                    : demoReplies
+                      ? 'chat.consent.bodyMock'
+                      : 'chat.consent.body',
+                )}
+              </p>
               <label className="chat-consent-check">
                 <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
                 <span>{t('chat.consent.agree')}</span>
@@ -400,7 +417,11 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
                         <li key={m.id} className="chat-card">
                           <p className="chat-card-title">
                             {m.name}
-                            {m.is_demo && <span className="chat-card-badge">{t('chat.demoBadge')}</span>}
+                            {m.research_only ? (
+                              <span className="chat-card-badge">{t('chat.researchBadge')}</span>
+                            ) : (
+                              m.is_demo && <span className="chat-card-badge">{t('chat.demoBadge')}</span>
+                            )}
                           </p>
                           <p className="chat-card-meta">
                             {t('chat.card.languages')}：{m.languages.join('・')}
@@ -409,22 +430,45 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
                           <p className="chat-card-meta">
                             {t('chat.card.specialties')}：{m.specialties.join('、')}
                           </p>
-                          <p className="chat-card-meta">
-                            {t('chat.card.fee')}：
-                            {m.rate_per_session !== null
-                              ? `${fmtCad(m.rate_per_session)} / ${t('chat.perSession')}`
-                              : t('chat.card.feeUnknown')}
-                            {m.free_intake && `・${t('chat.freeIntake')}`}
-                          </p>
+                          {!m.research_only && (
+                            <p className="chat-card-meta">
+                              {t('chat.card.fee')}：
+                              {m.rate_per_session !== null
+                                ? `${fmtCad(m.rate_per_session)} / ${t('chat.perSession')}`
+                                : t('chat.card.feeUnknown')}
+                              {m.free_intake && `・${t('chat.freeIntake')}`}
+                            </p>
+                          )}
+                          {m.research_only && (
+                            <>
+                              <p className="chat-card-meta">
+                                {t('chat.card.location')}：{m.location}
+                              </p>
+                              <p className="chat-card-meta">
+                                {t('chat.card.credential')}：{m.credential}
+                              </p>
+                              <p className="chat-card-meta">{t('chat.card.unconfirmed')}</p>
+                            </>
+                          )}
                           <ul className="chat-reasons" aria-label={t('chat.card.reasons')}>
                             {m.match_reasons.map((r) => (
                               <li key={r}>{r}</li>
                             ))}
                           </ul>
+                          {m.research_only && m.source_url?.startsWith('https://bcacc.ca/') && (
+                            <p className="chat-card-meta">
+                              <a href={m.source_url} target="_blank" rel="noopener noreferrer">
+                                {t('chat.card.source')}
+                              </a>
+                            </p>
+                          )}
                         </li>
                       ))}
                     </ul>
                     {chat.matches.some((m) => m.is_demo) && <p className="chat-note">{t('chat.demoDataNote')}</p>}
+                    {chat.matches.some((m) => m.research_only) && (
+                      <p className="chat-note">{t('chat.researchNote')}</p>
+                    )}
                   </>
                 ) : (
                   <div className="chat-card chat-pending-card">{t('chat.noMatch')}</div>

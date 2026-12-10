@@ -4,9 +4,10 @@
  */
 import stepPrompt from '../../../backend/data/step_prompt.json'
 import { MAX_HISTORY, MAX_MESSAGE_LENGTH, chatTurn } from '../../src/lib/chatCore'
-import type { ChatRequest } from '../../src/lib/chatApi'
+import type { ChatRequest, ChatResponse } from '../../src/lib/chatApi'
 import { geminiStep } from '../lib/gemini'
-import { allow, checkAccess, env, isMock, json } from '../lib/guard'
+import { allow, checkAccess, env, hasResearchAccess, isMock, json } from '../lib/guard'
+import { researchProfiles, withResearchDetails } from '../lib/research'
 
 export const config = {
   path: '/api/chat',
@@ -78,12 +79,25 @@ export default async (req: Request, context: { ip?: string }) => {
   const chatReq = parseRequest(body)
   if (!chatReq) return json({ detail: 'Invalid request' }, 422)
 
-  if (isMock()) return json(await chatTurn(chatReq))
+  // BCACC 內部展示：只有內部授權碼才會載入名錄；載入失敗回 503，不會默默改用其他資料
+  let profiles = null
+  if (hasResearchAccess(req)) {
+    try {
+      profiles = researchProfiles()
+    } catch (err) {
+      console.error('research dataset unavailable:', err instanceof Error ? err.message : 'unknown')
+      return json({ detail: 'Research dataset unavailable' }, 503)
+    }
+  }
+  const counsellors = profiles?.map((p) => p.counsellor)
+  const finish = (resp: ChatResponse) => json(profiles ? withResearchDetails(resp, profiles) : resp)
+
+  if (isMock()) return finish(await chatTurn(chatReq, undefined, counsellors))
 
   const apiKey = env('GEMINI_API_KEY')
   if (!apiKey) {
     console.error('GEMINI_API_KEY is not set')
     return json({ detail: 'AI service not configured' }, 503)
   }
-  return json(await chatTurn(chatReq, geminiStep(apiKey, env('GEMINI_MODEL'))))
+  return finish(await chatTurn(chatReq, geminiStep(apiKey, env('GEMINI_MODEL')), counsellors))
 }

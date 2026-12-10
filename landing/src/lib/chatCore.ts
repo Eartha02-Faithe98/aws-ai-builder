@@ -8,7 +8,7 @@
  */
 import { t } from '../content/i18n'
 import crisisData from '../../../backend/data/crisis_keywords.json'
-import { PAIN_TO_TAG, applyTags, coverageUnsure, match, mergeTags, tagText } from './matching'
+import { PAIN_TO_TAG, applyTags, coverageUnsure, match, mergeTags, tagText, type Counsellor } from './matching'
 import type { ChatRequest, ChatResponse, CrisisResource, Extracted, FieldName, Message } from './chatApi'
 
 export const MAX_TURNS = 4
@@ -95,18 +95,19 @@ export interface StepResult {
 }
 export type Step = (req: ChatRequest) => Promise<StepResult>
 
-function withMatches(resp: ChatResponse, english: boolean): ChatResponse {
+function withMatches(resp: ChatResponse, english: boolean, counsellors?: Counsellor[]): ChatResponse {
   if (resp.status !== 'matched') return resp
-  const { status, matches } = match(resp.extracted)
+  const { status, matches } = match(resp.extracted, 3, counsellors)
   const reply = status === 'no_match' ? (english ? REPLY.noMatchEn : t('chat.noMatchReply')) : resp.reply
   return { ...resp, match_status: status, matches, reply }
 }
 
-export async function chatTurn(req: ChatRequest, step?: Step): Promise<ChatResponse> {
-  if (!step) return withMatches(mockTurn(req), false)
+/** counsellors：媒合用的諮商師資料；沒給就是 6 位虛構示範資料。 */
+export async function chatTurn(req: ChatRequest, step?: Step, counsellors?: Counsellor[]): Promise<ChatResponse> {
+  if (!step) return withMatches(mockTurn(req), false, counsellors)
   const english = conversationIsEnglish(req.history, req.message)
   try {
-    return withMatches(await aiTurn(req, step, english), english)
+    return withMatches(await aiTurn(req, step, english), english, counsellors)
   } catch (err) {
     // 只記錯誤類型，不記使用者內容
     console.error('chat turn failed:', err instanceof Error ? err.name + ': ' + err.message : 'unknown')

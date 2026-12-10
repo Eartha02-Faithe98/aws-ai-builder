@@ -209,11 +209,22 @@ export const zhHant = {
   'chat.card.fee': '費用',
   'chat.card.feeUnknown': '尚無已確認資料，初談時確認',
   'chat.card.reasons': '推薦理由',
+  'chat.researchBadge': 'BCACC 研究資料',
+  'chat.card.location': '地點／服務方式',
+  'chat.card.credential': '資格',
+  'chat.card.unconfirmed': '費率、保險給付、接案狀態：未確認，請向諮商師本人確認',
+  'chat.card.source': 'BCACC 原始名錄頁面',
+  'chat.researchNote':
+    'BCACC 公開名錄資料，僅供內部研究及展示，非正式合作或預約服務。資格（RCC Register）尚未個別查核；費率、保險給付與接案狀態皆未確認。',
   'chat.consent.title': '開始之前，請先確認',
   'chat.consent.body':
     'AI 不是心理諮商師，不提供診斷或治療。你輸入的文字會經過新頁的伺服器，傳送至第三方 AI 服務 Google Gemini 產生回覆，並依 Google Gemini API 的服務條款處理；新頁平台不主動保存對話內容。目前推薦的諮商師皆為虛構的示範資料。示範期間請只使用虛構情境，勿輸入姓名、聯絡方式、病史或自己真實的心理健康狀況等個人敏感資訊。',
   'chat.consent.bodyMock':
     'AI 不是心理諮商師，不提供診斷或治療。目前是示範模式，回覆由預先寫好的規則產生，對話不會傳送至任何 AI 服務。目前推薦的諮商師皆為虛構的示範資料。示範期間請只使用虛構情境，勿輸入姓名、聯絡方式、病史或自己真實的心理健康狀況等個人敏感資訊。',
+  'chat.consent.bodyResearch':
+    'AI 不是心理諮商師，不提供診斷或治療。這是內部授權展示：推薦結果來自 BCACC 公開名錄資料，僅供內部研究及展示，非正式合作或預約服務；資格尚未個別查核，費率、保險給付與接案狀態皆未確認。你輸入的文字會經過新頁的伺服器，傳送至第三方 AI 服務 Google Gemini 產生回覆，並依 Google Gemini API 的服務條款處理；新頁平台不主動保存對話內容。請只使用虛構情境，勿輸入姓名、聯絡方式、病史或自己真實的心理健康狀況等個人敏感資訊。',
+  'chat.consent.bodyResearchMock':
+    'AI 不是心理諮商師，不提供診斷或治療。這是內部授權展示：推薦結果來自 BCACC 公開名錄資料，僅供內部研究及展示，非正式合作或預約服務；資格尚未個別查核，費率、保險給付與接案狀態皆未確認。目前是示範模式，回覆由預先寫好的規則產生，對話不會傳送至任何 AI 服務。請只使用虛構情境，勿輸入姓名、聯絡方式、病史或自己真實的心理健康狀況等個人敏感資訊。',
   'chat.consent.agree': '我了解 AI 不是諮商師，也了解上面的資料傳送方式，同意開始示範對話。',
   'chat.consent.start': '同意並開始',
   'chat.mode.checking': '確認中',
