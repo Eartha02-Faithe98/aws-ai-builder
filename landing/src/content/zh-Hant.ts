@@ -188,6 +188,10 @@ export const zhHant = {
   'chat.netError':
     '連線好像出了點問題，請按「重試」。如果你現在需要立即幫助，請撥打或傳訊 988；有立即危險請撥 911。',
   'chat.retry': '重試',
+  'chat.access.label': 'Demo 存取碼',
+  'chat.access.hint': '請輸入團隊提供的存取碼。',
+  'chat.access.wrong': '存取碼不正確，請再確認一次。',
+  'chat.access.expired': '存取碼不正確或已失效。請按「重新開始」，重新輸入存取碼後再試一次。',
   'chat.crisisTitle': '你現在的安全最重要，請聯絡：',
   'chat.res988.name': '9-8-8 自殺危機熱線',
   'chat.res988.contact': '撥打或傳訊 988',

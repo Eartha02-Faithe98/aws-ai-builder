@@ -2,9 +2,11 @@ import { useEffect, useRef, useState, type Dispatch, type FormEvent, type Keyboa
 import { flags } from '../config/flags'
 import { t, type CopyKey } from '../content/i18n'
 import {
+  ChatAccessError,
   ChatNetworkError,
   MAX_MESSAGE_LENGTH,
   isMockMode,
+  saveAccessCode,
   sendChat,
   warmUp,
   type ChatResponse,
@@ -141,6 +143,9 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
   const scrollRef = useRef<HTMLDivElement>(null)
   const [slow, setSlow] = useState(false)
   const [agree, setAgree] = useState(false)
+  /** 伺服器要求 Demo 存取碼、但目前沒有或不正確時，在同意卡片裡讓使用者輸入 */
+  const [code, setCode] = useState('')
+  const [codeState, setCodeState] = useState<'idle' | 'checking' | 'wrong'>('idle')
   /** undefined = 還在確認；null = 連不上後端 */
   const [health, setHealth] = useState<Health | null | undefined>(undefined)
   const [apiError, setApiError] = useState(false)
@@ -170,6 +175,28 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
           ? 'error'
           : 'ai'
   const demoReplies = mode === 'demo'
+  const needCode = !isMockMode && health?.access_ok === false
+
+  const start = () => {
+    update(chat.id, (c) => ({ ...c, consented: true }))
+    refocus.current = true
+    window.setTimeout(() => inputRef.current?.focus(), 0)
+  }
+
+  /** 先用 /health 確認存取碼（不呼叫 AI），正確才開始。 */
+  const startWithCode = async () => {
+    setCodeState('checking')
+    saveAccessCode(code)
+    const h = await warmUp()
+    setHealth(h)
+    if (h?.access_ok === false) {
+      saveAccessCode(null)
+      setCodeState('wrong')
+      return
+    }
+    setCodeState('idle')
+    start()
+  }
 
   useEffect(() => {
     // 對話框：只捲對話紀錄；全頁：整個訊息區一起捲（含推薦卡片）
@@ -210,13 +237,23 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
       update(snapshot.id, (c) => applyResponse(c, text, res))
     } catch (err) {
       if (!(err instanceof ChatNetworkError)) throw err
+      const denied = err instanceof ChatAccessError
+      if (denied) {
+        // 存取碼失效：清掉，按「重新開始」時同意卡片會再出現輸入欄
+        saveAccessCode(null)
+        setCode('')
+        setHealth((h) => (h ? { ...h, access_ok: false } : h))
+      }
       setApiError(true)
       update(snapshot.id, (c) => ({
         ...c,
         status: 'error',
         failed: text,
         pending: false,
-        bubbles: [...c.bubbles, { role: 'assistant', content: t('chat.netError'), isError: true }],
+        bubbles: [
+          ...c.bubbles,
+          { role: 'assistant', content: t(denied ? 'chat.access.expired' : 'chat.netError'), isError: true },
+        ],
       }))
     } finally {
       window.clearTimeout(slowTimer)
@@ -270,17 +307,36 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
                 <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
                 <span>{t('chat.consent.agree')}</span>
               </label>
+              {needCode && (
+                <label className="chat-access">
+                  <span className="chat-access-label">{t('chat.access.label')}</span>
+                  <input
+                    type="password"
+                    className="chat-access-input"
+                    value={code}
+                    autoComplete="off"
+                    aria-invalid={codeState === 'wrong'}
+                    aria-describedby="chat-access-msg"
+                    onChange={(e) => {
+                      setCode(e.target.value)
+                      if (codeState === 'wrong') setCodeState('idle')
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && agree && code.trim() && codeState !== 'checking') void startWithCode()
+                    }}
+                  />
+                  <small id="chat-access-msg" className={codeState === 'wrong' ? 'is-wrong' : undefined} role={codeState === 'wrong' ? 'alert' : undefined}>
+                    {t(codeState === 'wrong' ? 'chat.access.wrong' : 'chat.access.hint')}
+                  </small>
+                </label>
+              )}
               <div className="demo-actions">
                 {backButton}
                 <button
                   type="button"
                   className="btn btn-primary"
-                  disabled={!agree}
-                  onClick={() => {
-                    update(chat.id, (c) => ({ ...c, consented: true }))
-                    refocus.current = true
-                    window.setTimeout(() => inputRef.current?.focus(), 0)
-                  }}
+                  disabled={!agree || (needCode && (!code.trim() || codeState === 'checking'))}
+                  onClick={() => (needCode ? void startWithCode() : start())}
                 >
                   {t('chat.consent.start')}
                 </button>

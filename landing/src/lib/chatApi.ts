@@ -118,6 +118,18 @@ export const trimHistory = (history: Message[]) => history.slice(-MAX_HISTORY)
 
 /** 網路失敗、逾時或後端回 4xx/5xx 時丟出；status = "error" 的正常回應不會丟。 */
 export class ChatNetworkError extends Error {}
+/** 伺服器回 401：Demo 存取碼沒帶或不正確。 */
+export class ChatAccessError extends ChatNetworkError {}
+
+/** 使用者在對話頁輸入的存取碼（只存在這個分頁）。 */
+export function saveAccessCode(code: string | null) {
+  try {
+    if (code) window.sessionStorage.setItem(ACCESS_KEY, code.trim())
+    else window.sessionStorage.removeItem(ACCESS_KEY)
+  } catch {
+    /* 無痕模式等無法存取時略過 */
+  }
+}
 
 export async function sendChat(req: ChatRequest): Promise<ChatResponse> {
   const body = { ...req, history: trimHistory(req.history) }
@@ -132,6 +144,7 @@ export async function sendChat(req: ChatRequest): Promise<ChatResponse> {
       body: JSON.stringify(body),
       signal: controller.signal,
     })
+    if (res.status === 401) throw new ChatAccessError('HTTP 401')
     if (!res.ok) throw new ChatNetworkError(`HTTP ${res.status}`)
     return (await res.json()) as ChatResponse
   } catch (err) {

@@ -1972,6 +1972,33 @@ button {
   gap: 10px;
   cursor: pointer;
 }
+.chat-access {
+  display: grid;
+  gap: 6px;
+}
+.chat-access-label {
+  font-weight: 600;
+}
+.chat-access-input {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+.chat-access-input:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 1px;
+}
+.chat-access small {
+  color: var(--muted, #6b7280);
+  font-size: 0.85rem;
+}
+.chat-access small.is-wrong {
+  color: #c0392b;
+}
 .chat-consent-check input {
   flex: none;
   width: 18px;
