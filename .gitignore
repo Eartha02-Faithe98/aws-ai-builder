@@ -1,0 +1,8 @@
+# Python 後端
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 金鑰：只放在本機 .env（範本見 .env.example）
+.env
