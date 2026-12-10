@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState, type Dispatch, type FormEvent, type KeyboardEvent, type ReactNode, type Ref, type SetStateAction } from 'react'
 import { flags } from '../config/flags'
 import { t, type CopyKey } from '../content/i18n'
-import { ChatNetworkError, MAX_MESSAGE_LENGTH, isMockMode, sendChat, warmUp, type ChatResponse } from '../lib/chatApi'
+import {
+  ChatNetworkError,
+  MAX_MESSAGE_LENGTH,
+  isMockMode,
+  sendChat,
+  warmUp,
+  type ChatResponse,
+  type Health,
+} from '../lib/chatApi'
 import type { ChatState } from '../lib/chatSession'
 import { tagLabel } from '../lib/matching'
 
@@ -124,7 +132,9 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
   const scrollRef = useRef<HTMLDivElement>(null)
   const [slow, setSlow] = useState(false)
   const [agree, setAgree] = useState(false)
-  const [backendMock, setBackendMock] = useState(false)
+  /** undefined = 還在確認；null = 連不上後端 */
+  const [health, setHealth] = useState<Health | null | undefined>(undefined)
+  const [apiError, setApiError] = useState(false)
   const logRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const refocus = useRef(false)
@@ -132,12 +142,25 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
 
   useEffect(() => {
     let live = true
-    void warmUp().then((h) => live && setBackendMock(Boolean(h?.mock)))
+    void warmUp().then((h) => live && setHealth(h))
     return () => {
       live = false
     }
   }, [])
-  const demoReplies = isMockMode || backendMock
+  /**
+   * 依實際執行狀態顯示 AI 模式。示範（規則式）回覆一律顯示 Demo Mode，不會顯示成 AI Connected：
+   * 前端示範模式、後端 MOCK_LLM=1，或最近一次回覆來自規則（nlu_source = mock）都算 Demo。
+   */
+  const mode: 'checking' | 'demo' | 'ai' | 'error' = isMockMode
+    ? 'demo'
+    : health === undefined
+      ? 'checking'
+      : health?.mock || chat.nluSource === 'mock'
+        ? 'demo'
+        : apiError || health === null || health.llm_ready === false
+          ? 'error'
+          : 'ai'
+  const demoReplies = mode === 'demo'
 
   useEffect(() => {
     // 對話框：只捲對話紀錄；全頁：整個訊息區一起捲（含推薦卡片）
@@ -174,9 +197,11 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
         extracted: snapshot.extracted,
         turn: snapshot.turn,
       })
+      setApiError(res.status === 'error')
       update(snapshot.id, (c) => applyResponse(c, text, res))
     } catch (err) {
       if (!(err instanceof ChatNetworkError)) throw err
+      setApiError(true)
       update(snapshot.id, (c) => ({
         ...c,
         status: 'error',
@@ -221,7 +246,11 @@ export function ChatPanel({ chat, setChat, headingRef, onBack, onRestart, varian
 
       <div className="chat-scroll" ref={scrollRef}>
         <div className="chat-column">
-          {demoReplies && <p className="chat-mode">{t('chat.mockNotice')}</p>}
+          <p className={`chat-status is-${mode}`} role="status">
+            <span className="chat-status-dot" aria-hidden="true" />
+            <strong>{copy(`chat.mode.${mode}`)}</strong>
+            <span>{copy(`chat.mode.${mode}.desc`)}</span>
+          </p>
           {isPage && !started && welcome}
 
           {!chat.consented ? (

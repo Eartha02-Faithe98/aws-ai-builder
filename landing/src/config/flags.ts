@@ -22,7 +22,7 @@ const defaults: Record<FlagName, boolean> = {
   show_about_story: true,
   // 顯示「待查證／待確認／待補」標記，正式上線前改為 false。
   show_review_notes: true,
-  // 問卷後的 AI 對話（B 方案）。關閉 = 回到純問卷示範。
+  // 首頁右下角「問問 AI 助手」入口（開啟 /chat 獨立頁）。問卷流程不受影響。
   show_ai_chat: true,
   // AI 對話裡的「AI 分析（Demo）」面板：意圖、標籤、欄位、配對狀態。正式上線前改為 false。
   show_ai_analysis: true,

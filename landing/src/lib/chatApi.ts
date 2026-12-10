@@ -124,12 +124,18 @@ export async function sendChat(req: ChatRequest): Promise<ChatResponse> {
   }
 }
 
-/** 喚醒後端並回傳後端是否為示範模式（MOCK_LLM=1）。失敗不影響使用。 */
-export async function warmUp(): Promise<{ mock: boolean } | null> {
+export interface Health {
+  mock: boolean
+  /** 後端是否設定了 AI 金鑰（舊版後端沒有這個欄位） */
+  llm_ready?: boolean
+}
+
+/** 喚醒後端並回傳狀態；連不上時回傳 null。 */
+export async function warmUp(): Promise<Health | null> {
   if (isMockMode) return null
   try {
     const res = await fetch(`${apiBase}/health`)
-    return res.ok ? ((await res.json()) as { mock: boolean }) : null
+    return res.ok ? ((await res.json()) as Health) : null
   } catch {
     return null
   }

@@ -64,8 +64,7 @@ body.chat-page-root {
   border-color: var(--navy);
   background: var(--bg-2);
 }
-.chat-topbar-btn:focus-visible,
-.chat-prompt:focus-visible {
+.chat-topbar-btn:focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 2px;
 }
@@ -163,9 +162,18 @@ body.chat-page-root {
     border-color 0.25s var(--ease),
     background 0.25s var(--ease);
 }
+/* 快速提問：輕微的品牌暖橘 Hover／Focus */
 .chat-prompt:hover {
-  border-color: var(--navy);
-  background: var(--bg-2);
+  border-color: var(--orange);
+  background: #fff8f2;
+}
+.chat-prompt:focus-visible {
+  border-color: var(--orange);
+  outline: 3px solid var(--orange-soft);
+  outline-offset: 1px;
+}
+.chat-prompt:active {
+  background: var(--orange-soft);
 }
 
 /* ── 底部固定輸入框 ── */
@@ -211,7 +219,7 @@ body.chat-page-root {
 }
 .chat-footnote {
   margin-top: 8px;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   line-height: 1.6;
   color: var(--muted);
   text-align: center;

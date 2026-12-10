@@ -101,6 +101,8 @@ def health() -> dict:
         "status": "ok",
         "contract": CONTRACT_VERSION,
         "mock": os.getenv("MOCK_LLM") == "1",
+        # 前端顯示 AI 狀態用：至少設定一家 AI 金鑰（只回布林，不回金鑰內容）
+        "llm_ready": bool(os.getenv("GEMINI_API_KEY") or os.getenv("GROQ_API_KEY")),
     }
 
 

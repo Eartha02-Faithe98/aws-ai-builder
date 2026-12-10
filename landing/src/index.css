@@ -1916,6 +1916,44 @@ button {
   font-size: 0.78rem;
   color: var(--muted);
 }
+.chat-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.chat-status strong {
+  font-weight: 600;
+  color: var(--navy);
+}
+.chat-status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.chat-status.is-demo .chat-status-dot {
+  background: var(--orange);
+}
+.chat-status.is-ai .chat-status-dot {
+  background: #1e8e5a;
+}
+.chat-status.is-error {
+  border-color: #f1c5bf;
+}
+.chat-status.is-error .chat-status-dot {
+  background: #c0392b;
+}
 .chat-consent {
   display: grid;
   gap: 12px;
